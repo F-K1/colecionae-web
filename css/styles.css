@@ -586,13 +586,13 @@ body {
     .collection-summary div { border-right: 0; border-bottom: 1px solid var(--line); }
     .collection-summary div:last-child { border-bottom: 0; }
 }
-/* ---------- Pré-visualização da carta (hover) ---------- */
+/* ---------- Pré-visualização da carta (clique/toque) ---------- */
 .card-slot-filled {
-    cursor: zoom-in;
+    cursor: pointer;
+    touch-action: manipulation;
     transition: transform .2s ease, box-shadow .2s ease;
 }
 
-.card-slot-filled:hover,
 .card-slot-filled:focus-visible {
     transform: translateY(-4px);
     box-shadow: 6px 8px 0 rgba(23, 25, 28, .9);
@@ -615,7 +615,7 @@ body {
     -webkit-backdrop-filter: blur(8px);
     opacity: 0;
     visibility: hidden;
-    pointer-events: none; /* o mouse continua "em cima" da carta da pasta */
+    pointer-events: none;
     transition: opacity .2s ease, visibility .2s ease;
 }
 
@@ -636,10 +636,7 @@ body {
 .card-preview.is-open {
     opacity: 1;
     visibility: visible;
-}
-
-@media (hover: none) {
-    .card-preview.is-open { pointer-events: auto; }
+    pointer-events: auto;
 }
 
 .card-preview-inner {

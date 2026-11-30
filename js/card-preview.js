@@ -1,8 +1,6 @@
 (function () {
     'use strict';
 
-    var OPEN_DELAY = 120; // evita abrir ao apenas passar por cima da grade
-    var canHover = window.matchMedia('(hover: hover)').matches;
     var slots = document.querySelectorAll('.card-slot-filled');
     if (!slots.length) return;
 
@@ -31,7 +29,7 @@
 
     var cardEl = overlay.querySelector('.card-preview-card');
     var hint = overlay.querySelector('.card-preview-hint');
-    hint.textContent = canHover ? 'Tire o mouse da carta para fechar' : 'Toque em qualquer lugar para fechar';
+    hint.textContent = 'Clique ou toque fora da carta para fechar';
 
     function field(name) { return overlay.querySelector('[data-f="' + name + '"]'); }
 
@@ -86,22 +84,19 @@
     }
 
     //abrir / fechar
-    var timer = null;
     var current = null;
 
     function open(slot) {
-        clearTimeout(timer);
-        timer = setTimeout(function () {
-            current = slot;
-            fill(slot);
-            overlay.classList.add('is-open');
-            overlay.setAttribute('aria-hidden', 'false');
-            overlay.setAttribute('aria-label', 'Carta ' + (slot.dataset.nome || ''));
-        }, canHover ? OPEN_DELAY : 0);
+        current = slot;
+        fill(slot);
+        overlay.classList.add('is-open');
+        overlay.setAttribute('aria-hidden', 'false');
+        overlay.setAttribute('aria-label', 'Carta ' + (slot.dataset.nome || ''));
+        slot.setAttribute('aria-expanded', 'true');
     }
 
     function close() {
-        clearTimeout(timer);
+        if (current) current.setAttribute('aria-expanded', 'false');
         current = null;
         overlay.classList.remove('is-open');
         overlay.setAttribute('aria-hidden', 'true');
@@ -109,24 +104,22 @@
 
     slots.forEach(function (slot) {
         slot.tabIndex = 0;
+        slot.setAttribute('role', 'button');
         slot.setAttribute('aria-haspopup', 'dialog');
+        slot.setAttribute('aria-expanded', 'false');
 
-        if (canHover) {
-            slot.addEventListener('mouseenter', function () { open(slot); });
-            slot.addEventListener('mouseleave', close);
-        } else {
-            // celular/tablet: não existe "hover", então abre no toque
-            slot.addEventListener('click', function () { open(slot); });
-        }
-        slot.addEventListener('focus', function () { open(slot); });
-        slot.addEventListener('blur', close);
+        slot.addEventListener('click', function () { open(slot); });
+        slot.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                open(slot);
+            }
+        });
     });
 
-    // no toque o overlay precisa receber o clique para fechar
+    // O overlay recebe o clique/toque para fechar a pré-visualização.
     overlay.addEventListener('click', close);
     document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape' && current) close();
     });
-    // se rolar a página com o preview aberto, fecha
-    window.addEventListener('scroll', function () { if (current && canHover) close(); }, { passive: true });
 })();
