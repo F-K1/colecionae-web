@@ -7,11 +7,12 @@
     <link rel="stylesheet" href="../css/base.css">
     <link rel="stylesheet" href="../css/collection.css">
     <link rel="stylesheet" href="../css/card-preview.css">
+    <link rel="stylesheet" href="../css/collection-tools.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 </head>
-<body class="collection-page magic-collection">
+<body class="collection-page magic-collection" data-game="magic">
     <header class="header">
         <div class="container">
             <a class="logo" href="../index.html"><span class="logo-mark">C</span> Colecionaê</a>
@@ -40,26 +41,22 @@
             <div><span>Progresso</span><strong>33%</strong></div>
         </section>
 
+        <section class="collection-tools" id="collection-tools" aria-label="Busca e filtros"></section>
+
         <section class="binder-section" aria-labelledby="binder-title">
             <div class="section-heading">
                 <div><p class="eyebrow">Sua pasta</p><h2 id="binder-title">Primeiras páginas</h2></div>
                 <span class="collection-count">09 espaços</span>
             </div>
-            <div class="binder-grid">
-                <article class="card-slot card-slot-filled" data-nome="Black Lotus" data-colecao="Alpha" data-raridade="Rara" data-qtd="1" data-info="Tipo:Artefato|Custo:0|Condição:Moderately Played"><span class="slot-number">01</span><div class="slot-art">Black Lotus</div><div><h3>Black Lotus</h3><p>Alpha · Artefato</p></div></article>
-                <article class="card-slot card-slot-filled" data-nome="Forest" data-colecao="Terreno básico" data-raridade="Terreno básico" data-qtd="12" data-info="Tipo:Terreno básico|Cor:Verde|Condição:Near Mint"><span class="slot-number">02</span><div class="slot-art">Forest</div><div><h3>Forest</h3><p>Terreno básico</p></div></article>
-                <article class="card-slot card-slot-filled" data-nome="Lightning Bolt" data-colecao="Alpha" data-raridade="Comum" data-qtd="4" data-info="Tipo:Instantânea|Cor:Vermelho|Custo:R|Condição:Near Mint"><span class="slot-number">03</span><div class="slot-art">Lightning Bolt</div><div><h3>Lightning Bolt</h3><p>Instantânea · Vermelho</p></div></article>
-                <article class="card-slot card-slot-empty"><span class="slot-number">04</span><strong>Espaço disponível</strong><p>Esta carta ainda falta na coleção.</p></article>
-                <article class="card-slot card-slot-empty"><span class="slot-number">05</span><strong>Espaço disponível</strong><p>Esta carta ainda falta na coleção.</p></article>
-                <article class="card-slot card-slot-empty"><span class="slot-number">06</span><strong>Espaço disponível</strong><p>Esta carta ainda falta na coleção.</p></article>
-                <article class="card-slot card-slot-empty"><span class="slot-number">07</span><strong>Espaço disponível</strong><p>Esta carta ainda falta na coleção.</p></article>
-                <article class="card-slot card-slot-empty"><span class="slot-number">08</span><strong>Espaço disponível</strong><p>Esta carta ainda falta na coleção.</p></article>
-                <article class="card-slot card-slot-empty"><span class="slot-number">09</span><strong>Espaço disponível</strong><p>Esta carta ainda falta na coleção.</p></article>
+            <div class="binder-grid" id="binder-grid">
+                <noscript><p class="binder-empty">Ative o JavaScript para ver e editar suas cartas.</p></noscript>
             </div>
         </section>
     </main>
 
     <footer class="footer"><div class="container footer-content"><p>© 2026 Colecionaê</p><p>Protótipo acadêmico · UFC Quixadá</p></div></footer>
+    <script src="../js/storage.js"></script>
     <script src="../js/card-preview.js"></script>
+    <script src="../js/collection.js"></script>
 </body>
 </html>
