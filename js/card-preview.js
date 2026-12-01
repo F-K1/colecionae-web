@@ -2,19 +2,36 @@
     'use strict';
 
     var slots = document.querySelectorAll('.card-slot-filled');
+    var totalSlots = document.querySelectorAll('.card-slot');
+
+    function updateSummary() {
+        var summary = document.querySelector('.collection-summary');
+        if (!summary || !totalSlots.length) return;
+
+        var values = summary.querySelectorAll('strong');
+        if (values.length !== 3) return;
+
+        var filled = slots.length;
+        var progress = Math.round((filled / totalSlots.length) * 100);
+        values[0].textContent = String(totalSlots.length).padStart(2, '0');
+        values[1].textContent = String(filled).padStart(2, '0');
+        values[2].textContent = progress + '%';
+    }
+
+    updateSummary();
     if (!slots.length) return;
 
     var game = ['pokemon', 'magic', 'yugioh'].filter(function (g) {
         return document.body.classList.contains(g + '-collection');
     })[0] || 'pokemon';
 
-    //monta o overlay uma única vez
     var overlay = document.createElement('div');
     overlay.className = 'card-preview ' + game;
     overlay.setAttribute('role', 'dialog');
-    overlay.setAttribute('aria-modal', 'false');
+    overlay.setAttribute('aria-modal', 'true');
     overlay.setAttribute('aria-hidden', 'true');
     overlay.innerHTML =
+        '<button class="card-preview-close" type="button" aria-label="Fechar pré-visualização">&times;</button>' +
         '<div class="card-preview-inner">' +
             '<div class="card-preview-card"></div>' +
             '<aside class="card-preview-info">' +
@@ -28,31 +45,33 @@
     document.body.appendChild(overlay);
 
     var cardEl = overlay.querySelector('.card-preview-card');
+    var closeButton = overlay.querySelector('.card-preview-close');
     var hint = overlay.querySelector('.card-preview-hint');
-    hint.textContent = 'Clique ou toque fora da carta para fechar';
+    hint.textContent = 'Clique ou toque fora da carta ou pressione Esc para fechar';
 
-    function field(name) { return overlay.querySelector('[data-f="' + name + '"]'); }
+    function field(name) {
+        return overlay.querySelector('[data-f="' + name + '"]');
+    }
 
     function fill(slot) {
         var d = slot.dataset;
         var nome = d.nome || slot.querySelector('h3').textContent;
 
-        // carta ampliada: imagem real se existir, senão uma "carta" desenhada
         cardEl.innerHTML = '';
         if (d.imagem) {
             var img = document.createElement('img');
             img.src = d.imagem;
-            img.alt = nome;
+            img.alt = 'Imagem da carta ' + nome;
             cardEl.appendChild(img);
         } else {
             var face = document.createElement('div');
             face.className = 'card-preview-face';
-            var t = document.createElement('strong');
-            t.textContent = nome;
-            var s = document.createElement('span');
-            s.textContent = d.colecao || '';
-            face.appendChild(t);
-            face.appendChild(s);
+            var title = document.createElement('strong');
+            title.textContent = nome;
+            var collection = document.createElement('span');
+            collection.textContent = d.colecao || '';
+            face.appendChild(title);
+            face.appendChild(collection);
             cardEl.appendChild(face);
         }
 
@@ -66,6 +85,7 @@
         var lista = field('lista');
         lista.innerHTML = '';
         var rows = [];
+
         if (d.info) {
             d.info.split('|').forEach(function (pair) {
                 var i = pair.indexOf(':');
@@ -73,33 +93,42 @@
             });
         }
         if (d.qtd) rows.push(['Quantidade', d.qtd + (d.qtd === '1' ? ' cópia' : ' cópias')]);
-        rows.forEach(function (r) {
+
+        rows.forEach(function (row) {
             var dt = document.createElement('dt');
             var dd = document.createElement('dd');
-            dt.textContent = r[0];
-            dd.textContent = r[1];
+            dt.textContent = row[0];
+            dd.textContent = row[1];
             lista.appendChild(dt);
             lista.appendChild(dd);
         });
     }
 
-    //abrir / fechar
     var current = null;
+    var previousOverflow = '';
 
     function open(slot) {
         current = slot;
+        previousOverflow = document.body.style.overflow;
         fill(slot);
         overlay.classList.add('is-open');
         overlay.setAttribute('aria-hidden', 'false');
-        overlay.setAttribute('aria-label', 'Carta ' + (slot.dataset.nome || ''));
+        overlay.setAttribute('aria-label', 'Pré-visualização da carta ' + (slot.dataset.nome || ''));
         slot.setAttribute('aria-expanded', 'true');
+        document.body.style.overflow = 'hidden';
+        closeButton.focus();
     }
 
     function close() {
-        if (current) current.setAttribute('aria-expanded', 'false');
+        if (!current) return;
+
+        var trigger = current;
+        trigger.setAttribute('aria-expanded', 'false');
         current = null;
         overlay.classList.remove('is-open');
         overlay.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = previousOverflow;
+        trigger.focus();
     }
 
     slots.forEach(function (slot) {
@@ -109,17 +138,26 @@
         slot.setAttribute('aria-expanded', 'false');
 
         slot.addEventListener('click', function () { open(slot); });
-        slot.addEventListener('keydown', function (e) {
-            if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
+        slot.addEventListener('keydown', function (event) {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
                 open(slot);
             }
         });
     });
 
-    // O overlay recebe o clique/toque para fechar a pré-visualização.
-    overlay.addEventListener('click', close);
-    document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && current) close();
+    overlay.addEventListener('click', function (event) {
+        if (event.target === overlay || event.target === closeButton) close();
+    });
+
+    closeButton.addEventListener('click', close);
+
+    document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && current) close();
+
+        if (event.key === 'Tab' && current) {
+            event.preventDefault();
+            closeButton.focus();
+        }
     });
 })();
