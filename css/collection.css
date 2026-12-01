@@ -3,7 +3,9 @@
     align-items: flex-end;
     justify-content: space-between;
     gap: 32px;
-    padding: 76px 0 52px;
+    position: relative;
+    padding: 76px 0 42px;
+    border-bottom: 1px solid var(--line);
 }
 
 .collection-hero-copy {
@@ -13,7 +15,7 @@
 .collection-hero h1 {
     margin: 12px 0 16px;
     font-family: 'Space Grotesk', sans-serif;
-    font-size: clamp(3rem, 8vw, 6.5rem);
+    font-size: clamp(3rem, 7vw, 5.8rem);
     line-height: .92;
     letter-spacing: -.07em;
 }
@@ -30,16 +32,18 @@
     padding: 12px;
     object-fit: contain;
     border: 2px solid var(--pokemon-blue);
-    border-radius: 22px;
-    background: rgba(255, 232, 117, .94);
+    border-radius: 4.5% / 3.2%;
+    background: var(--paper-light);
+    box-shadow: 6px 6px 0 rgba(37, 38, 31, .12);
 }
 
 .collection-summary {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    margin-bottom: 78px;
-    border-top: 1px solid var(--ink);
-    border-bottom: 1px solid var(--ink);
+    margin: 24px 0 76px;
+    border: 1px solid var(--line);
+    background: rgba(245, 242, 233, .78);
+    box-shadow: 4px 4px 0 rgba(37, 38, 31, .06);
 }
 
 .collection-summary div {
@@ -65,11 +69,29 @@
 .collection-summary strong {
     font-family: 'Space Grotesk', sans-serif;
     font-size: 1.8rem;
+    color: var(--archive-green);
+    font-variant-numeric: tabular-nums;
 }
 
 .binder-section {
+    position: relative;
     padding-bottom: 108px;
     overflow-x: auto;
+}
+
+.binder-section::before {
+    position: absolute;
+    top: 72px;
+    left: 50%;
+    width: min(100%, 752px);
+    height: calc(100% - 190px);
+    min-height: 500px;
+    border: 1px solid rgba(67, 91, 76, .2);
+    border-radius: 4px;
+    background: rgba(67, 91, 76, .045);
+    content: '';
+    transform: translateX(-50%);
+    pointer-events: none;
 }
 
 .binder-grid {
@@ -86,13 +108,28 @@
     min-height: 0;
     aspect-ratio: 5 / 7;
     padding: 18px;
-    border: 1px solid var(--line);
-    border-radius: 18px;
+    border: 1px solid rgba(37, 38, 31, .26);
+    border-radius: 4.5% / 3.2%;
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
     position: relative;
     overflow: hidden;
+    box-shadow: 0 3px 0 rgba(37, 38, 31, .1);
+}
+
+.card-slot::after {
+    position: absolute;
+    inset: 7px;
+    z-index: 0;
+    border: 1px solid rgba(245, 242, 233, .35);
+    border-radius: inherit;
+    content: '';
+    pointer-events: none;
+}
+
+.card-slot > * {
+    z-index: 1;
 }
 
 .card-slot-filled {
@@ -104,14 +141,25 @@
     color: var(--muted);
     justify-content: center;
     border-style: dashed;
-    background: rgba(255, 255, 255, .24);
+    background: repeating-linear-gradient(0deg, transparent 0 31px, rgba(67, 91, 76, .07) 31px 32px), var(--paper-light);
+    box-shadow: none;
+}
+
+.card-slot-empty::after {
+    border-color: rgba(67, 91, 76, .18);
 }
 
 .slot-number {
     position: absolute;
     top: 16px;
     right: 18px;
-    font-size: .72rem;
+    z-index: 1;
+    min-width: 29px;
+    padding: 4px 6px;
+    border: 1px solid rgba(245, 242, 233, .55);
+    background: rgba(37, 38, 31, .28);
+    text-align: center;
+    font-size: .66rem;
     font-weight: 700;
     letter-spacing: .08em;
 }
@@ -190,6 +238,7 @@
 
     .collection-summary {
         grid-template-columns: 1fr;
+        margin-bottom: 58px;
     }
 
     .collection-summary div {
@@ -199,5 +248,9 @@
 
     .collection-summary div:last-child {
         border-bottom: 0;
+    }
+
+    .binder-section::before {
+        left: 360px;
     }
 }

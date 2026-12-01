@@ -60,7 +60,10 @@ ProjetoWEB_Colecionae/
 ├── js/
 │   └── card-preview.js
 ├── css/
-│   └── styles.css
+│   ├── base.css
+│   ├── home.css
+│   ├── collection.css
+│   └── card-preview.css
 ├── README.md
 └── assets/
 	├── logos/

@@ -1,10 +1,14 @@
-/* Cores compartilhadas */
+/* Identidade visual: biblioteca de cartas e arquivo de colecionador */
 :root {
-    --ink: #17191c;
-    --muted: #6d716f;
-    --paper: #f3f0e9;
-    --line: #d7d4ca;
-    --orange: #f26a45;
+    --ink: #25261f;
+    --muted: #73746a;
+    --paper: #e9e5d9;
+    --paper-light: #f5f2e9;
+    --line: #c9c4b5;
+    --orange: #a64e35;
+    --archive-green: #435b4c;
+    --archive-red: #963f35;
+    --archive-gold: #b38a45;
     --pokemon-yellow: #f6cf31;
     --pokemon-blue: #2b67a5;
     --magic-red: #b52e30;
@@ -20,7 +24,9 @@
 }
 
 body {
-    background: var(--paper);
+    background-color: var(--paper);
+    background-image: linear-gradient(rgba(67, 91, 76, .025) 1px, transparent 1px), linear-gradient(90deg, rgba(67, 91, 76, .025) 1px, transparent 1px);
+    background-size: 28px 28px;
     color: var(--ink);
     display: flex;
     flex-direction: column;
@@ -35,7 +41,21 @@ body {
 }
 
 .header {
-    padding: 22px 0;
+    position: relative;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--line);
+    background: rgba(245, 242, 233, .76);
+}
+
+.header::after {
+    position: absolute;
+    right: 0;
+    bottom: -3px;
+    left: 0;
+    height: 2px;
+    content: '';
+    background: linear-gradient(90deg, var(--archive-green) 0 34%, var(--archive-gold) 34% 67%, var(--archive-red) 67%);
+    opacity: .7;
 }
 
 .logo {
@@ -62,11 +82,12 @@ body {
     height: 28px;
     margin-right: 7px;
     place-items: center;
-    background: var(--ink);
-    color: var(--pokemon-yellow);
+    background: var(--archive-green);
+    color: var(--paper-light);
     font-size: .9rem;
     font-weight: 700;
-    border-radius: 10px;
+    border-radius: 4px;
+    box-shadow: 3px 3px 0 rgba(37, 38, 31, .18);
 }
 
 .nav {
@@ -83,7 +104,7 @@ body {
 }
 
 .nav-link.active {
-    border-bottom: 2px solid var(--orange);
+    border-bottom: 2px solid var(--archive-red);
     padding-bottom: 5px;
 }
 
@@ -116,7 +137,7 @@ body {
 }
 
 .eyebrow {
-    color: var(--orange);
+    color: var(--archive-red);
     font-size: .72rem;
     font-weight: 700;
     text-transform: uppercase;
@@ -129,6 +150,11 @@ body {
     font-weight: 700;
     letter-spacing: .08em;
     text-transform: uppercase;
+}
+
+.eyebrow span {
+    padding: 0 5px;
+    color: var(--archive-gold);
 }
 
 .btn {
@@ -170,6 +196,7 @@ body {
 
 .footer {
     border-top: 1px solid var(--line);
+    background: rgba(245, 242, 233, .72);
     color: var(--muted);
     font-size: .75rem;
     padding: 18px 0;
