@@ -79,19 +79,13 @@
     padding-bottom: 108px;
 }
 
-.binder-section::before {
-    position: absolute;
-    top: 72px;
-    left: 50%;
+.binder-frame {
     width: min(100%, 752px);
-    height: calc(100% - 190px);
-    min-height: 500px;
+    margin: 0 auto;
+    padding: 14px;
     border: 1px solid rgba(67, 91, 76, .2);
-    border-radius: 4px;
+    border-radius: 6px;
     background: rgba(67, 91, 76, .045);
-    content: '';
-    transform: translateX(-50%);
-    pointer-events: none;
 }
 
 .binder-grid {
@@ -133,9 +127,15 @@
 }
 
 .card-slot-filled {
-    color: #fff;
-    background: linear-gradient(160deg, rgba(20, 72, 140, .25), rgba(11, 34, 73, .9)), url('../assets/backgrounds/pkmn.png') center / cover;
+    color: var(--ink);
+    background: var(--paper-light);
 }
+
+.card-slot-filled.card-slot-has-img { color: #fff; }
+
+.pokemon-collection .card-slot-filled:not(.card-slot-has-img) { background: #e8eff7; }
+.magic-collection .card-slot-filled:not(.card-slot-has-img) { background: #f0e9e3; }
+.yugioh-collection .card-slot-filled:not(.card-slot-has-img) { background: #eee8ef; }
 
 .card-slot-empty {
     color: var(--muted);
@@ -145,9 +145,7 @@
     box-shadow: none;
 }
 
-.card-slot-empty::after {
-    border-color: rgba(67, 91, 76, .18);
-}
+.card-slot-empty::after { border-color: rgba(67, 91, 76, .18); }
 
 .slot-number {
     position: absolute;
@@ -184,13 +182,8 @@
     line-height: 1.25;
 }
 
-.card-slot-empty strong {
-    font-size: clamp(.68rem, 2.2vw, 1rem);
-}
-
-.card-slot-empty p {
-    max-width: 170px;
-}
+.card-slot-empty strong { font-size: clamp(.68rem, 2.2vw, 1rem); }
+.card-slot-empty p { max-width: 170px; }
 
 /* Variações visuais de cada coleção */
 .pokemon-collection .collection-hero-logo {
@@ -208,21 +201,9 @@
     background: rgba(255, 255, 255, .9);
 }
 
-.magic-collection .card-slot-filled {
-    background: linear-gradient(160deg, rgba(154, 28, 40, .25), rgba(25, 23, 28, .94)), url('../assets/backgrounds/Magic_card_back.webp') center / cover;
-}
+.magic-collection .slot-art { color: var(--magic-red); }
 
-.yugioh-collection .card-slot-filled {
-    background: linear-gradient(160deg, rgba(109, 24, 54, .2), rgba(42, 8, 24, .94)), url('../assets/backgrounds/ygo.jpg') center / cover;
-}
-
-.magic-collection .slot-art {
-    color: var(--magic-gold);
-}
-
-.yugioh-collection .slot-art {
-    color: var(--yugioh-gold);
-}
+.yugioh-collection .slot-art { color: var(--yugioh-wine); }
 
 @media (max-width: 720px) {
     .collection-hero {
@@ -267,10 +248,5 @@
         padding-bottom: 68px;
     }
 
-    .binder-section::before {
-        left: 50%;
-        width: 100%;
-        min-height: 0;
-        height: calc(100% - 110px);
-    }
+    .binder-frame { width: 100%; padding: 8px; }
 }

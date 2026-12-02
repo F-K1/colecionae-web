@@ -12,7 +12,27 @@
 
     var CONDICOES = ['Mint', 'Near Mint', 'Lightly Played', 'Moderately Played', 'Heavily Played', 'Damaged'];
 
-    // Configuração de cada jogo: raridades sugeridas, campos extras do formulário e cartas de exemplo.
+    // Impressões usadas pela versão anterior como dados demonstrativos de início.
+    // São removidas apenas quando ainda estão sem imagem e coincidem com o registro inicial.
+    var LEGACY_STARTERS = {
+        pokemon: [
+            { nome: 'Pikachu', colecao: 'Base Set', numero: '025', raridade: 'Comum' },
+            { nome: 'Bulbasaur', colecao: 'Base Set', numero: '001', raridade: 'Comum' },
+            { nome: 'Charizard', colecao: 'Base Set', numero: '006', raridade: 'Rara Holo' }
+        ],
+        magic: [
+            { nome: 'Black Lotus', colecao: 'Alpha', numero: '', raridade: 'Rara' },
+            { nome: 'Forest', colecao: 'Terreno básico', numero: '', raridade: 'Terreno básico' },
+            { nome: 'Lightning Bolt', colecao: 'Alpha', numero: '', raridade: 'Comum' }
+        ],
+        yugioh: [
+            { nome: 'Dark Magician', colecao: 'Yu-Gi-Oh!', numero: '', raridade: 'Ultra Rara' },
+            { nome: 'Blue-Eyes White Dragon', colecao: 'Yu-Gi-Oh!', numero: '', raridade: 'Ultra Rara' },
+            { nome: 'Mirror Force', colecao: 'Yu-Gi-Oh!', numero: '', raridade: 'Super Rara' }
+        ]
+    };
+
+    // Configuração de cada jogo: raridades sugeridas e campos extras do formulário.
     var GAMES = {
         pokemon: {
             nome: 'Pokémon TCG',
@@ -20,11 +40,6 @@
             campos: [
                 { key: 'tipo', label: 'Tipo', placeholder: 'Ex.: Elétrico' },
                 { key: 'estagio', label: 'Estágio', placeholder: 'Ex.: Básico' }
-            ],
-            exemplos: [
-                { nome: 'Pikachu', colecao: 'Base Set', numero: '025', raridade: 'Comum', condicao: 'Near Mint', qtd: 2, extras: { tipo: 'Elétrico', estagio: 'Básico' } },
-                { nome: 'Bulbasaur', colecao: 'Base Set', numero: '001', raridade: 'Comum', condicao: 'Near Mint', qtd: 1, extras: { tipo: 'Planta', estagio: 'Básico' } },
-                { nome: 'Charizard', colecao: 'Base Set', numero: '006', raridade: 'Rara Holo', condicao: 'Lightly Played', qtd: 1, extras: { tipo: 'Fogo', estagio: 'Estágio 2' } }
             ]
         },
         magic: {
@@ -34,11 +49,6 @@
                 { key: 'tipo', label: 'Tipo', placeholder: 'Ex.: Instantânea' },
                 { key: 'cor', label: 'Cor', placeholder: 'Ex.: Vermelho' },
                 { key: 'custo', label: 'Custo', placeholder: 'Ex.: 1R' }
-            ],
-            exemplos: [
-                { nome: 'Black Lotus', colecao: 'Alpha', numero: '', raridade: 'Rara', condicao: 'Moderately Played', qtd: 1, extras: { tipo: 'Artefato', custo: '0' } },
-                { nome: 'Forest', colecao: 'Terreno básico', numero: '', raridade: 'Terreno básico', condicao: 'Near Mint', qtd: 12, extras: { tipo: 'Terreno básico', cor: 'Verde' } },
-                { nome: 'Lightning Bolt', colecao: 'Alpha', numero: '', raridade: 'Comum', condicao: 'Near Mint', qtd: 4, extras: { tipo: 'Instantânea', cor: 'Vermelho', custo: 'R' } }
             ]
         },
         yugioh: {
@@ -49,11 +59,6 @@
                 { key: 'atributo', label: 'Atributo', placeholder: 'Ex.: TREVAS' },
                 { key: 'nivel', label: 'Nível', placeholder: 'Ex.: 7' },
                 { key: 'atkdef', label: 'ATK / DEF', placeholder: 'Ex.: 2500 / 2100' }
-            ],
-            exemplos: [
-                { nome: 'Dark Magician', colecao: 'Yu-Gi-Oh!', numero: '', raridade: 'Ultra Rara', condicao: 'Near Mint', qtd: 1, extras: { tipo: 'Monstro normal · Mago', atributo: 'TREVAS', nivel: '7', atkdef: '2500 / 2100' } },
-                { nome: 'Blue-Eyes White Dragon', colecao: 'Yu-Gi-Oh!', numero: '', raridade: 'Ultra Rara', condicao: 'Near Mint', qtd: 1, extras: { tipo: 'Monstro normal · Dragão', atributo: 'LUZ', nivel: '8', atkdef: '3000 / 2500' } },
-                { nome: 'Mirror Force', colecao: 'Yu-Gi-Oh!', numero: '', raridade: 'Super Rara', condicao: 'Lightly Played', qtd: 2, extras: { tipo: 'Armadilha normal' } }
             ]
         }
     };
@@ -146,19 +151,33 @@
         return write(game, JSON.stringify(cards));
     }
 
+    function isLegacyStarter(game, card) {
+        if (card.imagem) return false;
+        return (LEGACY_STARTERS[game] || []).some(function (starter) {
+            return card.nome === starter.nome &&
+                card.colecao === starter.colecao &&
+                card.numero === starter.numero &&
+                card.raridade === starter.raridade;
+        });
+    }
+
     function load(game) {
         var raw = read(game);
 
         if (raw === null) {
-            // Primeiro acesso: começa com as cartas de exemplo.
-            var seeded = GAMES[game].exemplos.map(sanitize);
-            save(game, seeded);
-            return seeded;
+            // Primeiro acesso: a pasta começa vazia, com espaços livres para cadastrar cartas.
+            save(game, []);
+            return [];
         }
 
         try {
             var data = JSON.parse(raw);
-            if (Array.isArray(data)) return data.map(sanitize).filter(Boolean);
+            if (Array.isArray(data)) {
+                var cards = data.map(sanitize).filter(Boolean);
+                var cleanCards = cards.filter(function (card) { return !isLegacyStarter(game, card); });
+                if (cleanCards.length !== cards.length) save(game, cleanCards);
+                return cleanCards;
+            }
         } catch (e) { /* dados corrompidos: começa vazio */ }
         return [];
     }

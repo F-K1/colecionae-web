@@ -32,8 +32,10 @@ O catálogo já é utilizável: os dados ficam salvos no navegador (`localStorag
 - **Busca** pelo nome da carta (ignora maiúsculas e acentos).
 - **Filtros** por coleção, raridade e situação (Todas / Tenho / Faltantes), combináveis com a busca.
 - **Resumo da pasta** (espaços, cartas encontradas e progresso) atualizado automaticamente. A pasta cresce de 9 em 9 espaços.
-- Cada jogo tem sua própria pasta; na primeira visita ela começa com cartas de exemplo.
+- Cada jogo tem sua própria pasta; na primeira visita ela começa vazia, com espaços clicáveis para adicionar cartas.
 - Acessibilidade: navegação por teclado, foco gerenciado, formulário com validação nativa e anúncios para leitores de tela.
+
+Na página de Magic, a busca no catálogo público do [Scryfall](https://api.scryfall.com) permite pesquisar cartas e impressões em português e inglês, consultar seus dados e imagens e adicioná-las à pasta. As cartas importadas continuam salvas apenas no navegador; a integração não envia nem sincroniza sua coleção com o Scryfall.
 
 ### Como os dados são salvos
 

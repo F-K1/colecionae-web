@@ -18,6 +18,72 @@
 
 .collection-summary { margin-bottom: 24px; }
 
+/* ---------- Resultados Scryfall ancorados ao campo de busca Magic ---------- */
+.tool-search { position: relative; z-index: 5; }
+
+.scryfall-popover {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    z-index: 20;
+    width: min(580px, calc(100vw - 48px));
+    max-height: min(65vh, 560px);
+    overflow: auto;
+    padding: 12px;
+    border: 1px solid var(--ink);
+    border-radius: 6px;
+    background: var(--paper-light);
+    box-shadow: 8px 8px 0 rgba(37, 38, 31, .2);
+}
+
+.scryfall-popover[hidden] { display: none; }
+.scryfall-status { margin: 0 0 8px; color: var(--muted); font-size: .8rem; }
+.scryfall-results { display: flex; flex-direction: column; }
+
+.scryfall-form-search { margin: 8px 0 18px; }
+.scryfall-form-search > label { color: var(--muted); font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.scryfall-inline-popover {
+    position: static;
+    width: 100%;
+    max-height: 260px;
+    margin-top: 8px;
+    padding: 10px;
+    box-shadow: none;
+}
+
+.scryfall-result {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.scryfall-result-art {
+    display: grid;
+    width: 48px;
+    height: 66px;
+    place-items: center;
+    overflow: hidden;
+    border-radius: 4px;
+    background: #e8e1d3;
+    color: var(--muted);
+    font-size: .55rem;
+    text-align: center;
+}
+
+.scryfall-result-art img { width: 100%; height: 100%; object-fit: cover; }
+.scryfall-result-details { display: flex; min-width: 0; flex-direction: column; gap: 3px; }
+.scryfall-result-details strong { overflow: hidden; color: var(--ink); font-size: .86rem; text-overflow: ellipsis; white-space: nowrap; }
+.scryfall-result-details span { overflow: hidden; color: var(--muted); font-size: .7rem; text-overflow: ellipsis; white-space: nowrap; }
+.scryfall-add { height: 34px; padding: 0 10px; font-size: .72rem; white-space: nowrap; }
+.scryfall-add:disabled { opacity: .65; cursor: default; }
+
+.scryfall-pagination { display: flex; justify-content: center; padding-top: 10px; }
+.scryfall-more { font-size: .8rem; }
+
 .collection-tools {
     display: flex;
     flex-direction: column;
@@ -305,7 +371,6 @@
 .card-slot-missing .slot-qty button { background: var(--archive-green); color: var(--paper-light); }
 .card-slot-missing .slot-number { background: rgba(67, 91, 76, .14); border-color: rgba(67, 91, 76, .3); color: var(--muted); }
 
-/* Espaço livre (botão) */
 button.card-slot-empty {
     width: 100%;
     font: inherit;
@@ -472,6 +537,10 @@ button.card-slot-empty:focus-visible { outline: 3px solid var(--accent); outline
 
 @media (max-width: 560px) {
     .slot-art { display: none; }
+    .scryfall-popover { width: min(460px, calc(100vw - 48px)); padding: 10px; }
+    .scryfall-result { grid-template-columns: 42px minmax(0, 1fr); gap: 8px; }
+    .scryfall-result-art { width: 42px; height: 58px; }
+    .scryfall-add { grid-column: 2; justify-self: start; }
     .card-form { padding: 20px; }
     .card-form-grid { grid-template-columns: 1fr; }
     .card-form-actions .tool-btn { flex: 1; }
@@ -484,3 +553,54 @@ button.card-slot-empty:focus-visible { outline: 3px solid var(--accent); outline
 }
 
 .card-preview-info .eyebrow { color: var(--cp-accent); }
+
+/* A pasta Magic prioriza a arte das cartas; metadados e contadores ficam discretos. */
+.magic-collection .slot-text,
+.magic-collection .slot-art { display: none; }
+
+.magic-collection .slot-number {
+    top: 8px;
+    right: 8px;
+    min-width: 20px;
+    padding: 2px 4px;
+    border: 0;
+    border-radius: 999px;
+    background: rgba(18, 18, 18, .42);
+    font-size: .56rem;
+    letter-spacing: .02em;
+    opacity: .68;
+}
+
+.magic-collection .slot-qty {
+    position: absolute;
+    right: 9px;
+    bottom: 9px;
+    justify-content: center;
+    gap: 3px;
+    margin: 0;
+    padding: 3px 4px;
+    border: 1px solid rgba(255, 255, 255, .18);
+    background: rgba(12, 13, 15, .48);
+    opacity: .76;
+    transition: opacity .2s ease;
+}
+
+.magic-collection .slot-qty button {
+    width: 24px;
+    height: 24px;
+    background: rgba(245, 242, 233, .84);
+    color: var(--ink);
+}
+
+.magic-collection .qty-value {
+    min-width: 2ch;
+    color: #fff;
+    font-size: .72rem;
+    text-align: center;
+}
+
+.magic-collection .card-slot:hover .slot-qty,
+.magic-collection .card-slot:focus-within .slot-qty { opacity: 1; }
+
+.magic-collection .card-slot-missing .slot-qty { background: rgba(67, 91, 76, .35); }
+.magic-collection .card-slot-missing .slot-qty button { background: rgba(67, 91, 76, .88); color: var(--paper-light); }

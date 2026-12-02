@@ -276,6 +276,7 @@
         if (typeof dialog.showModal === 'function') dialog.showModal();
         else dialog.setAttribute('open', '');
         fields.nome.focus();
+        dialog.scrollTop = 0;
     }
 
     function onSubmit(event) {
@@ -362,6 +363,43 @@
         render();
         announce(card.nome + ' excluída.');
     }
+
+    window.addEventListener('colecionae:magic-add', function (event) {
+        if (game !== 'magic' || !event.detail) return;
+
+        var data = store.sanitize({
+            nome: event.detail.nome,
+            colecao: event.detail.colecao,
+            numero: event.detail.numero,
+            raridade: event.detail.raridade,
+            condicao: '',
+            qtd: 1,
+            imagem: event.detail.imagem,
+            extras: event.detail.extras
+        });
+        if (!data) return;
+
+        var existing = null;
+        cards.some(function (card) {
+            if (norm(card.nome) === norm(data.nome) && norm(card.colecao) === norm(data.colecao) && card.numero === data.numero) {
+                existing = card;
+                return true;
+            }
+            return false;
+        });
+
+        if (existing) {
+            existing.qtd = Math.min(store.MAX_QTD, existing.qtd + 1);
+            data = existing;
+        } else {
+            cards.push(data);
+        }
+
+        if (!matches(data)) resetFilters();
+        persist();
+        render();
+        announce(existing ? data.nome + ': quantidade atualizada para ' + data.qtd + '.' : data.nome + ' adicionada à pasta.');
+    });
 
     function focusCard(id) {
         var target = null;
@@ -493,8 +531,6 @@
             grid.appendChild(buildSlot(card, cards.indexOf(card) + 1));
         });
 
-        // Espaços livres só aparecem quando não há busca/filtro de coleção ou raridade
-        // e o usuário não pediu apenas as cartas que já tem.
         var showEmpty = !filters.q.trim() && !filters.colecao && !filters.raridade && filters.status !== 'have';
         var emptyShown = 0;
         if (showEmpty) {
