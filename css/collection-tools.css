@@ -84,6 +84,69 @@
 .scryfall-pagination { display: flex; justify-content: center; padding-top: 10px; }
 .scryfall-more { font-size: .8rem; }
 
+/* ---------- Resultados TCGdex na página Pokémon ---------- */
+.tcgdex-popover {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    z-index: 20;
+    width: min(580px, calc(100vw - 48px));
+    max-height: min(65vh, 560px);
+    overflow: auto;
+    padding: 12px;
+    border: 1px solid var(--ink);
+    border-radius: 6px;
+    background: var(--paper-light);
+    box-shadow: 8px 8px 0 rgba(37, 38, 31, .2);
+}
+
+.tcgdex-popover[hidden] { display: none; }
+.tcgdex-status { margin: 0 0 8px; color: var(--muted); font-size: .8rem; }
+.tcgdex-results { display: flex; flex-direction: column; }
+.tcgdex-form-search { margin: 8px 0 18px; }
+.tcgdex-inline-popover {
+    position: static;
+    width: 100%;
+    max-height: 260px;
+    margin-top: 8px;
+    padding: 10px;
+    box-shadow: none;
+}
+
+.tcgdex-result {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.tcgdex-result-art {
+    display: grid;
+    width: 48px;
+    height: 66px;
+    place-items: center;
+    overflow: hidden;
+    border-radius: 4px;
+    background: #e8e1d3;
+    color: var(--muted);
+    font-size: .55rem;
+    text-align: center;
+}
+
+.tcgdex-result-art img { width: 100%; height: 100%; object-fit: cover; }
+.tcgdex-result-details { display: flex; min-width: 0; flex-direction: column; gap: 3px; }
+.tcgdex-result-details strong,
+.tcgdex-result-details span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tcgdex-result-details strong { color: var(--ink); font-size: .86rem; }
+.tcgdex-result-details span { color: var(--muted); font-size: .7rem; }
+.tcgdex-add { height: 34px; padding: 0 10px; font-size: .72rem; white-space: nowrap; }
+.tcgdex-add:disabled { opacity: .65; cursor: default; }
+.tcgdex-pagination { display: flex; justify-content: center; padding-top: 10px; }
+.tcgdex-more { font-size: .8rem; }
+
 .collection-tools {
     display: flex;
     flex-direction: column;
@@ -554,11 +617,11 @@ button.card-slot-empty:focus-visible { outline: 3px solid var(--accent); outline
 
 .card-preview-info .eyebrow { color: var(--cp-accent); }
 
-/* A pasta Magic prioriza a arte das cartas; metadados e contadores ficam discretos. */
-.magic-collection .slot-text,
-.magic-collection .slot-art { display: none; }
+/* Magic e Pokémon priorizam a arte das cartas, com metadados discretos. */
+:is(.magic-collection, .pokemon-collection) .slot-text,
+:is(.magic-collection, .pokemon-collection) .slot-art { display: none; }
 
-.magic-collection .slot-number {
+:is(.magic-collection, .pokemon-collection) .slot-number {
     top: 8px;
     right: 8px;
     min-width: 20px;
@@ -571,7 +634,7 @@ button.card-slot-empty:focus-visible { outline: 3px solid var(--accent); outline
     opacity: .68;
 }
 
-.magic-collection .slot-qty {
+:is(.magic-collection, .pokemon-collection) .slot-qty {
     position: absolute;
     right: 9px;
     bottom: 9px;
@@ -585,22 +648,22 @@ button.card-slot-empty:focus-visible { outline: 3px solid var(--accent); outline
     transition: opacity .2s ease;
 }
 
-.magic-collection .slot-qty button {
+:is(.magic-collection, .pokemon-collection) .slot-qty button {
     width: 24px;
     height: 24px;
     background: rgba(245, 242, 233, .84);
     color: var(--ink);
 }
 
-.magic-collection .qty-value {
+:is(.magic-collection, .pokemon-collection) .qty-value {
     min-width: 2ch;
     color: #fff;
     font-size: .72rem;
     text-align: center;
 }
 
-.magic-collection .card-slot:hover .slot-qty,
-.magic-collection .card-slot:focus-within .slot-qty { opacity: 1; }
+:is(.magic-collection, .pokemon-collection) .card-slot:hover .slot-qty,
+:is(.magic-collection, .pokemon-collection) .card-slot:focus-within .slot-qty { opacity: 1; }
 
-.magic-collection .card-slot-missing .slot-qty { background: rgba(67, 91, 76, .35); }
-.magic-collection .card-slot-missing .slot-qty button { background: rgba(67, 91, 76, .88); color: var(--paper-light); }
+:is(.magic-collection, .pokemon-collection) .card-slot-missing .slot-qty { background: rgba(67, 91, 76, .35); }
+:is(.magic-collection, .pokemon-collection) .card-slot-missing .slot-qty button { background: rgba(67, 91, 76, .88); color: var(--paper-light); }

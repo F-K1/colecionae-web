@@ -473,6 +473,45 @@
         announce(existing ? data.nome + ': quantidade atualizada para ' + data.qtd + '.' : data.nome + ' adicionada à pasta.');
     });
 
+    window.addEventListener('colecionae:pokemon-add', function (event) {
+        if (game !== 'pokemon' || !event.detail) return;
+
+        var data = store.sanitize({
+            nome: event.detail.nome,
+            colecao: event.detail.colecao,
+            numero: event.detail.numero,
+            raridade: event.detail.raridade,
+            condicao: '',
+            qtd: 1,
+            imagem: event.detail.imagem,
+            extras: event.detail.extras
+        });
+        if (!data) return;
+
+        var existing = null;
+        cards.some(function (card) {
+            if (norm(card.nome) === norm(data.nome) && norm(card.colecao) === norm(data.colecao) && card.numero === data.numero) {
+                existing = card;
+                return true;
+            }
+            return false;
+        });
+
+        if (existing) {
+            existing.qtd = Math.min(store.MAX_QTD, existing.qtd + 1);
+            existing.pagina = pages[currentPage];
+            data = existing;
+        } else {
+            data.pagina = pages[currentPage];
+            cards.push(data);
+        }
+
+        if (!matches(data)) resetFilters();
+        persist();
+        render();
+        announce(existing ? data.nome + ': quantidade atualizada para ' + data.qtd + '.' : data.nome + ' adicionada à pasta.');
+    });
+
     function focusCard(id) {
         var target = null;
         Array.prototype.forEach.call(grid.querySelectorAll('[data-id]'), function (slot) {
