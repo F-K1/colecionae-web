@@ -135,6 +135,7 @@
 
         return {
             id: typeof raw.id === 'string' && raw.id ? raw.id : newId(),
+            pagina: str(raw.pagina, 80),
             nome: nome,
             colecao: str(raw.colecao, 60),
             numero: str(raw.numero, 20),
@@ -149,6 +150,41 @@
     // ---------- API pública ----------
     function save(game, cards) {
         return write(game, JSON.stringify(cards));
+    }
+
+    function pagesKey(game) {
+        return 'colecionae:pages:' + game;
+    }
+
+    function loadPages(game) {
+        var raw = null;
+        try {
+            raw = global.localStorage.getItem(pagesKey(game));
+        } catch (e) { return ['Página 01']; }
+        if (!raw) return ['Página 01'];
+        try {
+            var pages = JSON.parse(raw);
+            if (Array.isArray(pages) && pages.length) {
+                return pages.map(function (name, i) {
+                    var value = typeof name === 'string' ? name.trim().slice(0, 80) : '';
+                    return value || ('Página ' + String(i + 1).padStart(2, '0'));
+                });
+            }
+        } catch (e) { /* usa a página padrão */ }
+        return ['Página 01'];
+    }
+
+    function savePages(game, pages) {
+        var clean = pages.map(function (name, i) {
+            var value = typeof name === 'string' ? name.trim().slice(0, 80) : '';
+            return value || ('Página ' + String(i + 1).padStart(2, '0'));
+        });
+        try {
+            global.localStorage.setItem(pagesKey(game), JSON.stringify(clean));
+            return true;
+        } catch (e) {
+            return false;
+        }
     }
 
     function isLegacyStarter(game, card) {
@@ -195,6 +231,8 @@
         MAX_QTD: MAX_QTD,
         load: load,
         save: save,
+        loadPages: loadPages,
+        savePages: savePages,
         sanitize: sanitize,
         newId: newId,
         totalCards: totalCards,

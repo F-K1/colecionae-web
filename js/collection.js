@@ -18,6 +18,70 @@
     var editingId = null;
     var savedId = null;
     var pendingFocus = null;
+    var currentPage = 0;
+    var pages = store.loadPages(game);
+    grid.tabIndex = -1;
+
+    var requiredPages = Math.max(1, Math.ceil(cards.length / PER_PAGE));
+    while (pages.length < requiredPages) {
+        pages.push('Página ' + String(pages.length + 1).padStart(2, '0'));
+    }
+    if (requiredPages > 1) store.savePages(game, pages);
+
+    cards.forEach(function (card, index) {
+        if (!card.pagina) {
+            card.pagina = pages[Math.floor(index / PER_PAGE)] || pages[0];
+        }
+    });
+
+    var pageNameInput = h('input', { type: 'text', class: 'tool-input binder-page-name', maxlength: '80', 'aria-label': 'Nome da página' });
+    pageNameInput.hidden = true;
+    var addPageButton = h('button', { type: 'button', class: 'binder-add-page', text: '+ Nova página', 'aria-label': 'Criar nova página vazia' });
+
+    function finishPageRename() {
+        if (pageNameInput.hidden) return;
+        var oldName = pages[currentPage];
+        var newName = pageNameInput.value.trim();
+        if (!newName) {
+            pageNameInput.value = oldName;
+        } else {
+            pages[currentPage] = newName;
+            cards.forEach(function (card) {
+                if (card.pagina === oldName) card.pagina = newName;
+            });
+            store.savePages(game, pages);
+            persist();
+            announce('Página renomeada para "' + newName + '".');
+        }
+        pageNameInput.hidden = true;
+        var binderTitle = document.getElementById('binder-title');
+        if (binderTitle) binderTitle.hidden = false;
+        render();
+    }
+
+    pageNameInput.addEventListener('keydown', function (event) {
+        if (event.key === 'Enter') {
+            event.preventDefault();
+            finishPageRename();
+        }
+        if (event.key === 'Escape') {
+            pageNameInput.hidden = true;
+            var binderTitle = document.getElementById('binder-title');
+            if (binderTitle) binderTitle.hidden = false;
+            render();
+        }
+    });
+    pageNameInput.addEventListener('change', finishPageRename);
+
+    addPageButton.addEventListener('click', function () {
+        var number = pages.length + 1;
+        pages.push('Página ' + String(number).padStart(2, '0'));
+        store.savePages(game, pages);
+        currentPage = pages.length - 1;
+        persist();
+        render();
+        announce('Nova página vazia criada.');
+    });
 
     // ---------- Utilitários ----------
     function h(tag, props, kids) {
@@ -80,6 +144,7 @@
         var btn = h('button', { type: 'button', text: item[1], 'aria-pressed': 'false' });
         btn.addEventListener('click', function () {
             filters.status = item[0];
+            currentPage = 0;
             render();
         });
         statusButtons[item[0]] = btn;
@@ -106,14 +171,17 @@
 
     searchInput.addEventListener('input', function () {
         filters.q = searchInput.value;
+        currentPage = 0;
         render();
     });
     colecaoSelect.addEventListener('change', function () {
         filters.colecao = colecaoSelect.value;
+        currentPage = 0;
         render();
     });
     raridadeSelect.addEventListener('change', function () {
         filters.raridade = raridadeSelect.value;
+        currentPage = 0;
         render();
     });
     clearButton.addEventListener('click', function () {
@@ -126,6 +194,7 @@
     function resetFilters() {
         filters = { q: '', colecao: '', raridade: '', status: 'all' };
         searchInput.value = '';
+        currentPage = 0;
     }
 
     function filtersActive() {
@@ -304,10 +373,11 @@
         cards.forEach(function (card, i) {
             if (card.id === data.id) index = i;
         });
+        data.pagina = pages[currentPage];
         if (index >= 0) cards[index] = data;
         else cards.push(data);
 
-        // Se os filtros escondessem a carta salva, limpa-os para o usuário vê-la.
+        currentPage = Math.floor(cards.indexOf(data) / PER_PAGE);
         if (!matches(data)) resetFilters();
 
         savedId = data.id;
@@ -390,8 +460,10 @@
 
         if (existing) {
             existing.qtd = Math.min(store.MAX_QTD, existing.qtd + 1);
+            existing.pagina = pages[currentPage];
             data = existing;
         } else {
+            data.pagina = pages[currentPage];
             cards.push(data);
         }
 
@@ -523,28 +595,77 @@
         });
 
         var visible = cards.filter(matches);
-        var totalSlots = Math.max(PER_PAGE, Math.ceil(cards.length / PER_PAGE) * PER_PAGE);
+        var totalSlots = Math.max(PER_PAGE, pages.length * PER_PAGE);
         var owned = cards.filter(function (c) { return c.qtd > 0; }).length;
+        var active = filtersActive();
+
+        if (pages.length < 1) pages.push('Página 01');
+        var totalPages = pages.length;
+        var pageName = pages[currentPage] || pages[0];
+
+        if (currentPage >= totalPages) currentPage = totalPages - 1;
+        if (currentPage < 0) currentPage = 0;
+
+        pageName = pages[currentPage] || pages[0];
+        pageNameInput.value = pageName;
+
+        var start = currentPage * PER_PAGE;
+        var pageCards = active
+            ? visible.filter(function (card) { return card.pagina === pageName; })
+            : cards.filter(function (card) { return card.pagina === pageName; });
 
         grid.textContent = '';
-        visible.forEach(function (card) {
-            grid.appendChild(buildSlot(card, cards.indexOf(card) + 1));
+        pageCards.forEach(function (card) {
+            var globalNumber = start + cards.filter(function (item) { return item.pagina === pageName; }).indexOf(card) + 1;
+            grid.appendChild(buildSlot(card, globalNumber));
         });
 
-        var showEmpty = !filters.q.trim() && !filters.colecao && !filters.raridade && filters.status !== 'have';
+        var showEmpty = !active;
         var emptyShown = 0;
         if (showEmpty) {
-            for (var n = cards.length + 1; n <= totalSlots; n++) {
-                grid.appendChild(buildEmptySlot(n));
+            var pageCardCount = pageCards.length;
+            for (var position = pageCardCount + 1; position <= PER_PAGE; position++) {
+                var slotNumber = start + position;
+                grid.appendChild(buildEmptySlot(slotNumber));
                 emptyShown++;
             }
         }
 
-        if (!visible.length && !emptyShown) {
+        if (!pageCards.length && !emptyShown) {
             grid.appendChild(h('p', { class: 'binder-empty', text: 'Nenhuma carta encontrada com esses filtros.' }));
         }
 
-        var active = filtersActive();
+        pageStatus.textContent = 'Página ' + (currentPage + 1) + ' de ' + totalPages;
+        prevPageButton.disabled = currentPage === 0;
+        nextPageButton.disabled = currentPage >= totalPages - 1;
+        pageNav.hidden = totalPages <= 1;
+
+        var binderTitle = document.getElementById('binder-title');
+        if (binderTitle) {
+            binderTitle.textContent = pageName;
+            binderTitle.setAttribute('role', 'button');
+            binderTitle.tabIndex = 0;
+            binderTitle.title = 'Clique para renomear esta página';
+            binderTitle.classList.add('binder-page-title-editable');
+
+            var titleHost = binderTitle.parentElement;
+            if (titleHost && !pageNameInput.parentElement) titleHost.appendChild(pageNameInput);
+
+            binderTitle.onclick = function () {
+                binderTitle.hidden = true;
+                pageNameInput.value = pageName;
+                pageNameInput.hidden = false;
+                pageNameInput.focus();
+                pageNameInput.select();
+            };
+            binderTitle.onkeydown = function (event) {
+                if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    binderTitle.click();
+                }
+            };
+        }
+
         clearButton.hidden = !active;
         resultInfo.textContent = active
             ? 'Mostrando ' + visible.length + ' de ' + plural(cards.length, 'carta cadastrada', 'cartas cadastradas')
@@ -554,6 +675,31 @@
         preview.refresh();
         restoreFocus();
     }
+
+    var pageNav = h('nav', { class: 'binder-pagination', 'aria-label': 'Páginas da pasta' });
+    pageNameInput.id = 'binder-page-name';
+    var prevPageButton = h('button', { type: 'button', class: 'tool-btn', text: '← Página anterior' });
+    var nextPageButton = h('button', { type: 'button', class: 'tool-btn', text: 'Próxima página →' });
+    var pageStatus = h('span', { class: 'binder-page-status', 'aria-live': 'polite' });
+    pageNav.appendChild(prevPageButton);
+    pageNav.appendChild(pageStatus);
+    pageNav.appendChild(addPageButton);
+    pageNav.appendChild(nextPageButton);
+
+    prevPageButton.addEventListener('click', function () {
+        if (currentPage <= 0) return;
+        currentPage--;
+        render();
+        grid.focus({ preventScroll: true });
+    });
+    nextPageButton.addEventListener('click', function () {
+        currentPage++;
+        render();
+        grid.focus({ preventScroll: true });
+    });
+
+    var binderFrame = grid.closest('.binder-frame');
+    if (binderFrame) binderFrame.insertAdjacentElement('afterend', pageNav);
 
     buildForm();
     render();
