@@ -53,21 +53,28 @@ Os dados ficam só neste navegador/aparelho. Se o navegador bloquear o armazenam
 
 Abra o arquivo `index.html` no navegador ou use o Live Server do VS Code. Não há dependências para instalar.
 
+## Validação de dados (banco de dados futuro)
+
+A página `pages/conta.html` oferece um formulário simples com nome e e-mail. No momento, ele valida os campos apenas no navegador e não realiza autenticação, não envia nem salva os dados. A integração com o banco de dados será implementada futuramente; quando existir, a validação deverá ser repetida no backend. As coleções continuam salvas no `localStorage` compartilhado por navegador.
+
 ## Estrutura
 
 ```text
 ProjetoWEB_Colecionae/
 ├── index.html
 ├── pages/
+│   ├── conta.html
 │   ├── pokemon.html
 │   ├── magic.html
 │   └── yugioh.html
 ├── js/
+│   ├── auth.js             (validação local do formulário de dados)
 │   ├── storage.js          (dados e localStorage)
 │   ├── collection.js       (cadastro, edição, exclusão, quantidade, busca e filtros)
 │   ├── card-preview.js     (pré-visualização da carta)
 │   └── home.js             (total de cartas na página inicial)
 ├── css/
+│   ├── auth.css
 │   ├── base.css
 │   ├── home.css
 │   ├── collection.css
