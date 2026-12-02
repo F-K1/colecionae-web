@@ -460,6 +460,8 @@
     function persist() {
         rebalanceCards();
         warning.hidden = store.save(game, cards);
+        store.savePages(game, pages);
+        store.saveToDatabase(game, pages, cards);
     }
 
     function announce(text) {
@@ -804,4 +806,19 @@
 
     buildForm();
     render();
+
+    store.loadFromDatabase(game, function (data) {
+        if (!Array.isArray(data.cards) || !Array.isArray(data.pages)) return;
+        cards = data.cards.map(store.sanitize).filter(Boolean);
+        pages = data.pages.map(function (name, i) {
+            var value = typeof name === 'string' ? name.trim().slice(0, 80) : '';
+            return value || ('Página ' + String(i + 1).padStart(2, '0'));
+        });
+        if (!pages.length) pages = ['Página 01'];
+        rebalanceCards();
+        store.save(game, cards);
+        store.savePages(game, pages);
+        if (currentPage >= pages.length) currentPage = pages.length - 1;
+        render();
+    });
 })();

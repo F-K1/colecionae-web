@@ -69,6 +69,10 @@
     font-weight: 700;
 }
 
+.auth-field[hidden] {
+    display: none;
+}
+
 .auth-field small {
     float: right;
     color: var(--muted);
@@ -137,6 +141,22 @@
     border-color: #b6c8b7;
     background: #edf4ed;
     color: #35533c;
+}
+
+.auth-toggle {
+    width: 100%;
+    margin-top: 14px;
+    padding: 8px 0 0;
+    border: 0;
+    border-top: 1px solid var(--line);
+    background: transparent;
+    color: var(--archive-green);
+    cursor: pointer;
+    font: 700 .78rem 'DM Sans', sans-serif;
+}
+
+.auth-toggle:hover {
+    text-decoration: underline;
 }
 
 .auth-page .footer {

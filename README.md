@@ -51,45 +51,49 @@ Os dados ficam só neste navegador/aparelho. Se o navegador bloquear o armazenam
 
 ## Como executar
 
-Abra o arquivo `index.html` no navegador ou use o Live Server do VS Code. Não há dependências para instalar.
+Instale as dependências e inicie o servidor Express:
 
-## Validação de dados (banco de dados futuro)
+```bash
+npm install
+npm start
+```
 
-A página `pages/conta.html` oferece um formulário simples com nome e e-mail. No momento, ele valida os campos apenas no navegador e não realiza autenticação, não envia nem salva os dados. A integração com o banco de dados será implementada futuramente; quando existir, a validação deverá ser repetida no backend. As coleções continuam salvas no `localStorage` compartilhado por navegador.
+Acesse `http://localhost:3000`. A aplicação será servida pela pasta `public/` e usará o Neon PostgreSQL configurado em `.env.local`.
+
+Para aplicar o schema manualmente:
+
+```bash
+npm run db:migrate
+```
+
+## Persistência
+
+Contas, sessões e coleções são armazenadas no Neon PostgreSQL. O `localStorage` permanece como fallback local, mas os dados autenticados são enviados à API para sincronização entre dispositivos.
 
 ## Estrutura
 
 ```text
 ProjetoWEB_Colecionae/
-├── index.html
-├── pages/
-│   ├── conta.html
-│   ├── pokemon.html
-│   ├── magic.html
-│   └── yugioh.html
-├── js/
-│   ├── auth.js             (validação local do formulário de dados)
-│   ├── storage.js          (dados e localStorage)
-│   ├── collection.js       (cadastro, edição, exclusão, quantidade, busca e filtros)
-│   ├── card-preview.js     (pré-visualização da carta)
-│   └── home.js             (total de cartas na página inicial)
-├── css/
-│   ├── auth.css
-│   ├── base.css
-│   ├── home.css
-│   ├── collection.css
-│   ├── collection-tools.css
-│   └── card-preview.css
-├── README.md
-└── assets/
-	├── logos/
-	│   ├── Pokémon_Trading_Card_Game_logo.svg.webp
-	│   ├── mtg.jpeg
-	│   └── ygo.png
-	└── backgrounds/
-		├── pkmn.png
-		├── Magic_card_back.webp
-		└── ygo.jpg
+├── public/
+│   ├── index.html
+│   ├── assets/
+│   │   ├── logos/
+│   │   └── backgrounds/
+│   ├── css/
+│   ├── js/
+│   └── pages/
+│       ├── conta.html
+│       ├── pokemon.html
+│       ├── magic.html
+│       └── yugioh.html
+├── server/
+│   ├── server.js
+│   └── migrations/
+│       └── 001_initial.sql
+├── neon.ts
+├── package.json
+├── .env.local
+└── README.md
 ```
 
 ## Integrantes da equipe

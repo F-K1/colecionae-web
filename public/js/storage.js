@@ -224,6 +224,29 @@
         }, 0);
     }
 
+    function loadFromDatabase(game, callback) {
+        fetch('/api/collections/' + encodeURIComponent(game), { credentials: 'same-origin' })
+            .then(function (response) {
+                if (!response.ok) return null;
+                return response.json();
+            })
+            .then(function (data) {
+                if (data && typeof callback === 'function') callback(data);
+            })
+            .catch(function () { /* mantém os dados locais */ });
+    }
+
+    function saveToDatabase(game, pages, cards) {
+        return fetch('/api/collections/' + encodeURIComponent(game), {
+            method: 'PUT',
+            credentials: 'same-origin',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ pages: pages, cards: cards })
+        }).then(function (response) {
+            return response.ok;
+        }).catch(function () { return false; });
+    }
+
     global.Colecionae = {
         GAMES: GAMES,
         CONDICOES: CONDICOES,
@@ -233,6 +256,8 @@
         save: save,
         loadPages: loadPages,
         savePages: savePages,
+        loadFromDatabase: loadFromDatabase,
+        saveToDatabase: saveToDatabase,
         sanitize: sanitize,
         newId: newId,
         totalCards: totalCards,
