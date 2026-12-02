@@ -26,13 +26,70 @@
     while (pages.length < requiredPages) {
         pages.push('Página ' + String(pages.length + 1).padStart(2, '0'));
     }
-    if (requiredPages > 1) store.savePages(game, pages);
 
-    cards.forEach(function (card, index) {
-        if (!card.pagina) {
-            card.pagina = pages[Math.floor(index / PER_PAGE)] || pages[0];
+    function ensureRequiredPages() {
+        var needed = Math.max(1, Math.ceil(cards.length / PER_PAGE));
+        var changed = false;
+        while (pages.length < needed) {
+            pages.push('Página ' + String(pages.length + 1).padStart(2, '0'));
+            changed = true;
         }
-    });
+        if (changed) store.savePages(game, pages);
+    }
+
+    function rebalanceCards() {
+        ensureRequiredPages();
+        var occupied = {};
+
+        cards.forEach(function (card) {
+            if (!card.pagina || pages.indexOf(card.pagina) === -1) {
+                card.pagina = pages[0];
+            }
+        });
+
+        cards.forEach(function (card) {
+            occupied[card.pagina] = (occupied[card.pagina] || 0) + 1;
+        });
+
+        cards.forEach(function (card) {
+            if ((occupied[card.pagina] || 0) <= PER_PAGE) return;
+
+            for (var i = 0; i < pages.length; i++) {
+                var target = pages[i];
+                if ((occupied[target] || 0) < PER_PAGE) {
+                    occupied[card.pagina]--;
+                    occupied[target] = (occupied[target] || 0) + 1;
+                    card.pagina = target;
+                    break;
+                }
+            }
+        });
+    }
+
+    function pageCardCount(pageName) {
+        return cards.filter(function (card) { return card.pagina === pageName; }).length;
+    }
+
+    function placeCardOnCurrentPage(card) {
+        var pageName = pages[currentPage];
+        if (pageCardCount(pageName) >= PER_PAGE) {
+            var number = pages.length + 1;
+            pages.push('Página ' + String(number).padStart(2, '0'));
+            store.savePages(game, pages);
+            currentPage = pages.length - 1;
+            pageName = pages[currentPage];
+        }
+        card.pagina = pageName;
+    }
+
+    function findPageIndex(card) {
+        var pageIndex = pages.indexOf(card.pagina);
+        return pageIndex >= 0 ? pageIndex : 0;
+    }
+
+    rebalanceCards();
+    store.savePages(game, pages);
+    store.save(game, cards);
 
     var pageNameInput = h('input', { type: 'text', class: 'tool-input binder-page-name', maxlength: '80', 'aria-label': 'Nome da página' });
     pageNameInput.hidden = true;
@@ -373,15 +430,19 @@
         cards.forEach(function (card, i) {
             if (card.id === data.id) index = i;
         });
-        data.pagina = pages[currentPage];
-        if (index >= 0) cards[index] = data;
-        else cards.push(data);
+        if (index >= 0) {
+            data.pagina = cards[index].pagina || pages[currentPage];
+            cards[index] = data;
+        } else {
+            placeCardOnCurrentPage(data);
+            cards.push(data);
+        }
 
-        currentPage = Math.floor(cards.indexOf(data) / PER_PAGE);
         if (!matches(data)) resetFilters();
 
         savedId = data.id;
         persist();
+        if (findPageIndex(data) !== currentPage) currentPage = findPageIndex(data);
         render();
         announce(index >= 0 ? data.nome + ' atualizada.' : data.nome + ' adicionada à pasta.');
         dialog.close();
@@ -397,6 +458,7 @@
 
     // ---------- Ações sobre as cartas ----------
     function persist() {
+        rebalanceCards();
         warning.hidden = store.save(game, cards);
     }
 
@@ -460,15 +522,15 @@
 
         if (existing) {
             existing.qtd = Math.min(store.MAX_QTD, existing.qtd + 1);
-            existing.pagina = pages[currentPage];
             data = existing;
         } else {
-            data.pagina = pages[currentPage];
+            placeCardOnCurrentPage(data);
             cards.push(data);
         }
 
         if (!matches(data)) resetFilters();
         persist();
+        currentPage = findPageIndex(data);
         render();
         announce(existing ? data.nome + ': quantidade atualizada para ' + data.qtd + '.' : data.nome + ' adicionada à pasta.');
     });
@@ -499,15 +561,15 @@
 
         if (existing) {
             existing.qtd = Math.min(store.MAX_QTD, existing.qtd + 1);
-            existing.pagina = pages[currentPage];
             data = existing;
         } else {
-            data.pagina = pages[currentPage];
+            placeCardOnCurrentPage(data);
             cards.push(data);
         }
 
         if (!matches(data)) resetFilters();
         persist();
+        currentPage = findPageIndex(data);
         render();
         announce(existing ? data.nome + ': quantidade atualizada para ' + data.qtd + '.' : data.nome + ' adicionada à pasta.');
     });
@@ -677,7 +739,7 @@
         pageStatus.textContent = 'Página ' + (currentPage + 1) + ' de ' + totalPages;
         prevPageButton.disabled = currentPage === 0;
         nextPageButton.disabled = currentPage >= totalPages - 1;
-        pageNav.hidden = totalPages <= 1;
+        pageNav.hidden = false;
 
         var binderTitle = document.getElementById('binder-title');
         if (binderTitle) {
