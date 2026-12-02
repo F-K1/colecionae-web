@@ -1,0 +1,350 @@
+.collection-hero {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 32px;
+    position: relative;
+    padding: 76px 0 42px;
+    border-bottom: 1px solid var(--line);
+}
+
+.collection-hero-copy {
+    max-width: 620px;
+}
+
+.collection-hero h1 {
+    margin: 12px 0 16px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(3rem, 7vw, 5.8rem);
+    line-height: .92;
+    letter-spacing: -.07em;
+}
+
+.collection-hero-copy > p:last-child {
+    max-width: 440px;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.collection-hero-logo {
+    width: min(290px, 35vw);
+    height: 130px;
+    padding: 12px;
+    object-fit: contain;
+    border: 2px solid var(--pokemon-blue);
+    border-radius: 4.5% / 3.2%;
+    background: var(--paper-light);
+    box-shadow: 6px 6px 0 rgba(37, 38, 31, .12);
+}
+
+.collection-summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin: 24px 0 76px;
+    border: 1px solid var(--line);
+    background: rgba(245, 242, 233, .78);
+    box-shadow: 4px 4px 0 rgba(37, 38, 31, .06);
+}
+
+.collection-summary div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 18px 20px;
+    border-right: 1px solid var(--line);
+}
+
+.collection-summary div:last-child {
+    border-right: 0;
+}
+
+.collection-summary span {
+    color: var(--muted);
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.collection-summary strong {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.8rem;
+    color: var(--archive-green);
+    font-variant-numeric: tabular-nums;
+}
+
+.binder-section {
+    position: relative;
+    width: 100%;
+    padding-bottom: 108px;
+}
+
+.binder-frame {
+    width: min(100%, 752px);
+    margin: 0 auto;
+    padding: 14px;
+    border: 1px solid rgba(67, 91, 76, .2);
+    border-radius: 6px;
+    background: rgba(67, 91, 76, .045);
+}
+
+.binder-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(3, auto);
+    gap: clamp(5px, 1.8vw, 14px);
+    width: min(100%, 720px);
+    margin: 0 auto;
+}
+
+.card-slot {
+    min-width: 0;
+    min-height: 0;
+    aspect-ratio: 5 / 7;
+    padding: clamp(7px, 2.2vw, 18px);
+    border: 1px solid rgba(37, 38, 31, .26);
+    border-radius: 4.5% / 3.2%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 3px 0 rgba(37, 38, 31, .1);
+}
+
+.card-slot::after {
+    position: absolute;
+    inset: 7px;
+    z-index: 0;
+    border: 1px solid rgba(245, 242, 233, .35);
+    border-radius: inherit;
+    content: '';
+    pointer-events: none;
+}
+
+.card-slot > * {
+    z-index: 1;
+}
+
+.card-slot-filled {
+    color: var(--ink);
+    background: var(--paper-light);
+}
+
+.card-slot-filled.card-slot-has-img { color: #fff; }
+
+.pokemon-collection .card-slot-filled:not(.card-slot-has-img) { background: #e8eff7; }
+.magic-collection .card-slot-filled:not(.card-slot-has-img) { background: #f0e9e3; }
+.yugioh-collection .card-slot-filled:not(.card-slot-has-img) { background: #eee8ef; }
+
+.card-slot-empty {
+    color: var(--muted);
+    justify-content: center;
+    border-style: dashed;
+    background: repeating-linear-gradient(0deg, transparent 0 31px, rgba(67, 91, 76, .07) 31px 32px), var(--paper-light);
+    box-shadow: none;
+}
+
+.card-slot-empty::after { border-color: rgba(67, 91, 76, .18); }
+
+.slot-number {
+    position: absolute;
+    top: clamp(6px, 2vw, 16px);
+    right: clamp(6px, 2vw, 18px);
+    z-index: 1;
+    min-width: clamp(21px, 4vw, 29px);
+    padding: clamp(2px, .7vw, 4px) clamp(3px, .8vw, 6px);
+    border: 1px solid rgba(245, 242, 233, .55);
+    background: rgba(37, 38, 31, .28);
+    text-align: center;
+    font-size: clamp(.52rem, 1.7vw, .66rem);
+    font-weight: 700;
+    letter-spacing: .08em;
+}
+
+.slot-art {
+    margin-bottom: auto;
+    padding-top: clamp(18px, 6vw, 34px);
+    color: var(--pokemon-yellow);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(.72rem, 3.2vw, 1.8rem);
+    font-weight: 700;
+}
+
+.card-slot h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(.68rem, 2.5vw, 1.2rem);
+}
+
+.card-slot p {
+    margin-top: 5px;
+    font-size: clamp(.54rem, 1.8vw, .8rem);
+    line-height: 1.25;
+}
+
+.card-slot-empty strong { font-size: clamp(.68rem, 2.2vw, 1rem); }
+.card-slot-empty p { max-width: 170px; }
+
+/* Variações visuais de cada coleção */
+.pokemon-collection .collection-hero-logo {
+    border-color: var(--pokemon-blue);
+    background: rgba(255, 232, 117, .94);
+}
+
+.magic-collection .collection-hero-logo {
+    border-color: var(--magic-gold);
+    background: rgba(245, 241, 231, .92);
+}
+
+.yugioh-collection .collection-hero-logo {
+    border-color: var(--yugioh-gold);
+    background: rgba(255, 255, 255, .9);
+}
+
+.magic-collection .slot-art { color: var(--magic-red); }
+
+.yugioh-collection .slot-art { color: var(--yugioh-wine); }
+
+.binder-pagination {
+    display: grid;
+    grid-template-columns: minmax(130px, 1fr) auto auto minmax(130px, 1fr);
+    align-items: center;
+    gap: 12px;
+    width: min(100%, 752px);
+    margin: 18px auto 0;
+}
+
+.binder-pagination .tool-btn:disabled {
+    opacity: .42;
+    cursor: default;
+}
+
+.binder-pagination .tool-btn:last-child { justify-self: end; }
+
+.binder-page-status {
+    color: var(--muted);
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.binder-page-tools {
+    display: grid;
+    grid-template-columns: minmax(140px, 1fr) minmax(220px, 1.6fr) auto;
+    align-items: end;
+    gap: 10px;
+    width: min(100%, 752px);
+    margin: 18px auto 0;
+}
+
+.binder-page-tools label {
+    grid-column: 1;
+    color: var(--muted);
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.binder-page-name { grid-column: 1 / 3; }
+.binder-page-tools .tool-btn { grid-column: 3; white-space: nowrap; }
+
+.binder-page-title-editable {
+    cursor: text;
+    text-decoration: underline dotted rgba(67, 91, 76, .38);
+    text-underline-offset: 6px;
+}
+
+.binder-page-title-editable:hover,
+.binder-page-title-editable:focus-visible { color: var(--accent); }
+
+.binder-page-name {
+    width: min(100%, 420px);
+    margin: 8px 0 4px;
+    height: 36px;
+}
+
+.binder-add-page {
+    height: 38px;
+    padding: 0 8px;
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font: inherit;
+    font-size: .72rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.binder-add-page:hover,
+.binder-add-page:focus-visible {
+    color: var(--ink);
+    text-decoration: underline;
+}
+
+@media (max-width: 720px) {
+    .collection-hero {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 56px 0 40px;
+    }
+
+    .collection-hero-logo {
+        width: min(290px, 100%);
+    }
+
+    .collection-summary {
+        grid-template-columns: repeat(3, 1fr);
+        margin-bottom: 58px;
+    }
+
+    .collection-summary div {
+        min-width: 0;
+        padding: 14px 8px;
+        border-right: 1px solid var(--line);
+        border-bottom: 0;
+        text-align: center;
+    }
+
+    .collection-summary div:last-child {
+        border-right: 0;
+        border-bottom: 0;
+    }
+
+    .collection-summary span {
+        min-height: 34px;
+        font-size: clamp(.52rem, 2vw, .72rem);
+        line-height: 1.25;
+    }
+
+    .collection-summary strong {
+        font-size: clamp(1.15rem, 5vw, 1.8rem);
+    }
+
+    .binder-section {
+        padding-bottom: 68px;
+    }
+
+    .binder-frame {
+        width: 100%;
+        padding: 8px;
+    }
+
+    .binder-pagination {
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+    }
+
+    .binder-page-status {
+        grid-column: 1 / -1;
+        grid-row: 1;
+    }
+
+    .binder-pagination .tool-btn {
+        width: 100%;
+        padding-inline: 8px;
+    }
+}

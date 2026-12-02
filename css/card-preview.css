@@ -1,0 +1,233 @@
+/* ---------- Pré-visualização da carta (clique/toque) ---------- */
+.card-slot-filled {
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.card-slot-filled:focus-visible {
+    transform: translateY(-4px);
+    box-shadow: 6px 8px 0 rgba(23, 25, 28, .9);
+    outline: none;
+}
+
+.card-preview {
+    --cp-accent: var(--pokemon-yellow);
+    --cp-art: url('../assets/backgrounds/pkmn.png');
+    --cp-tint: rgba(20, 72, 140, .25);
+    --cp-shade: rgba(11, 34, 73, .92);
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: rgba(12, 13, 15, .82);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity .2s ease, visibility .2s ease;
+}
+
+.card-preview.magic {
+    --cp-accent: var(--magic-gold);
+    --cp-art: url('../assets/backgrounds/Magic_card_back.webp');
+    --cp-tint: rgba(154, 28, 40, .25);
+    --cp-shade: rgba(25, 23, 28, .94);
+}
+
+.card-preview.yugioh {
+    --cp-accent: var(--yugioh-gold);
+    --cp-art: url('../assets/backgrounds/ygo.jpg');
+    --cp-tint: rgba(109, 24, 54, .2);
+    --cp-shade: rgba(42, 8, 24, .94);
+}
+
+.card-preview.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.card-preview-inner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(28px, 5vw, 72px);
+    width: 100%;
+    max-width: 1000px;
+    transform: scale(.94) translateY(10px);
+    transition: transform .25s ease;
+}
+
+.card-preview.is-open .card-preview-inner {
+    transform: none;
+}
+
+.card-preview-card {
+    flex: 0 0 auto;
+    height: min(82vh, 640px);
+    aspect-ratio: 63 / 88;
+    border-radius: 4.5% / 3.2%;
+    overflow: hidden;
+    border: 3px solid var(--cp-accent);
+    box-shadow: 0 30px 70px rgba(0, 0, 0, .6);
+    background: #111;
+}
+
+.card-preview-card img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.card-preview-face {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 6px;
+    width: 100%;
+    height: 100%;
+    padding: 8% 9%;
+    background: linear-gradient(160deg, var(--cp-tint), var(--cp-shade)), var(--cp-art) center / cover;
+    color: var(--cp-accent);
+}
+
+.card-preview-face strong {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(1.6rem, 4.2vh, 2.6rem);
+    line-height: 1;
+    letter-spacing: -.04em;
+}
+
+.card-preview-face span {
+    color: #fff;
+    font-size: .85rem;
+    opacity: .85;
+}
+
+.card-preview-info {
+    flex: 1 1 280px;
+    max-width: 340px;
+    color: #fff9e6;
+}
+
+.card-preview-info h2 {
+    margin: 8px 0 14px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: .98;
+    letter-spacing: -.05em;
+}
+
+.card-preview-badge {
+    display: inline-block;
+    margin-bottom: 22px;
+    padding: 5px 12px;
+    border: 1px solid var(--cp-accent);
+    border-radius: 999px;
+    color: var(--cp-accent);
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.card-preview-badge[hidden] {
+    display: none;
+}
+
+.card-preview-info dl {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0;
+    border-top: 1px solid rgba(255, 249, 230, .25);
+}
+
+.card-preview-info dt,
+.card-preview-info dd {
+    padding: 11px 0;
+    border-bottom: 1px solid rgba(255, 249, 230, .15);
+    font-size: .9rem;
+}
+
+.card-preview-info dt {
+    padding-right: 20px;
+    color: rgba(255, 249, 230, .6);
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    align-self: center;
+}
+
+.card-preview-info dd {
+    text-align: right;
+    font-weight: 500;
+}
+
+.card-preview-hint {
+    margin-top: 18px;
+    color: rgba(255, 249, 230, .5);
+    font-size: .75rem;
+}
+
+.card-preview-close {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    z-index: 2;
+    width: 44px;
+    height: 44px;
+    border: 1px solid rgba(255, 249, 230, .45);
+    border-radius: 50%;
+    background: rgba(12, 13, 15, .72);
+    color: #fff9e6;
+    cursor: pointer;
+    font-size: 2rem;
+    line-height: 1;
+}
+
+.card-preview-close:focus-visible {
+    outline: 3px solid var(--cp-accent);
+    outline-offset: 3px;
+}
+
+@media (max-width: 720px) {
+    .card-preview-close {
+        top: 10px;
+        right: 10px;
+    }
+
+    .card-preview {
+        padding: 16px;
+        overflow-y: auto;
+        align-items: start;
+    }
+
+    .card-preview-inner {
+        flex-direction: column;
+        gap: 20px;
+        padding: 52px 0 24px;
+    }
+
+    .card-preview-card {
+        height: min(56vh, 460px);
+    }
+
+    .card-preview-info {
+        max-width: 420px;
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .card-preview,
+    .card-preview-inner,
+    .card-slot-filled {
+        transition: none;
+    }
+}

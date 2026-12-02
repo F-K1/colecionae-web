@@ -1,0 +1,669 @@
+/* ---------- Ferramentas da coleção: busca, filtros, formulário e controles ---------- */
+.collection-page { --accent: var(--archive-green); }
+.pokemon-collection { --accent: var(--pokemon-blue); }
+.magic-collection { --accent: var(--magic-red); }
+.yugioh-collection { --accent: var(--yugioh-wine); }
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.collection-summary { margin-bottom: 24px; }
+
+/* ---------- Resultados Scryfall ancorados ao campo de busca Magic ---------- */
+.tool-search { position: relative; z-index: 5; }
+
+.scryfall-popover {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    z-index: 20;
+    width: min(580px, calc(100vw - 48px));
+    max-height: min(65vh, 560px);
+    overflow: auto;
+    padding: 12px;
+    border: 1px solid var(--ink);
+    border-radius: 6px;
+    background: var(--paper-light);
+    box-shadow: 8px 8px 0 rgba(37, 38, 31, .2);
+}
+
+.scryfall-popover[hidden] { display: none; }
+.scryfall-status { margin: 0 0 8px; color: var(--muted); font-size: .8rem; }
+.scryfall-results { display: flex; flex-direction: column; }
+
+.scryfall-form-search { margin: 8px 0 18px; }
+.scryfall-form-search > label { color: var(--muted); font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.scryfall-inline-popover {
+    position: static;
+    width: 100%;
+    max-height: 260px;
+    margin-top: 8px;
+    padding: 10px;
+    box-shadow: none;
+}
+
+.scryfall-result {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.scryfall-result-art {
+    display: grid;
+    width: 48px;
+    height: 66px;
+    place-items: center;
+    overflow: hidden;
+    border-radius: 4px;
+    background: #e8e1d3;
+    color: var(--muted);
+    font-size: .55rem;
+    text-align: center;
+}
+
+.scryfall-result-art img { width: 100%; height: 100%; object-fit: cover; }
+.scryfall-result-details { display: flex; min-width: 0; flex-direction: column; gap: 3px; }
+.scryfall-result-details strong { overflow: hidden; color: var(--ink); font-size: .86rem; text-overflow: ellipsis; white-space: nowrap; }
+.scryfall-result-details span { overflow: hidden; color: var(--muted); font-size: .7rem; text-overflow: ellipsis; white-space: nowrap; }
+.scryfall-add { height: 34px; padding: 0 10px; font-size: .72rem; white-space: nowrap; }
+.scryfall-add:disabled { opacity: .65; cursor: default; }
+
+.scryfall-pagination { display: flex; justify-content: center; padding-top: 10px; }
+.scryfall-more { font-size: .8rem; }
+
+/* ---------- Resultados TCGdex na página Pokémon ---------- */
+.tcgdex-popover {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    z-index: 20;
+    width: min(580px, calc(100vw - 48px));
+    max-height: min(65vh, 560px);
+    overflow: auto;
+    padding: 12px;
+    border: 1px solid var(--ink);
+    border-radius: 6px;
+    background: var(--paper-light);
+    box-shadow: 8px 8px 0 rgba(37, 38, 31, .2);
+}
+
+.tcgdex-popover[hidden] { display: none; }
+.tcgdex-status { margin: 0 0 8px; color: var(--muted); font-size: .8rem; }
+.tcgdex-results { display: flex; flex-direction: column; }
+.tcgdex-form-search { margin: 8px 0 18px; }
+.tcgdex-inline-popover {
+    position: static;
+    width: 100%;
+    max-height: 260px;
+    margin-top: 8px;
+    padding: 10px;
+    box-shadow: none;
+}
+
+.tcgdex-result {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.tcgdex-result-art {
+    display: grid;
+    width: 48px;
+    height: 66px;
+    place-items: center;
+    overflow: hidden;
+    border-radius: 4px;
+    background: #e8e1d3;
+    color: var(--muted);
+    font-size: .55rem;
+    text-align: center;
+}
+
+.tcgdex-result-art img { width: 100%; height: 100%; object-fit: cover; }
+.tcgdex-result-details { display: flex; min-width: 0; flex-direction: column; gap: 3px; }
+.tcgdex-result-details strong,
+.tcgdex-result-details span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tcgdex-result-details strong { color: var(--ink); font-size: .86rem; }
+.tcgdex-result-details span { color: var(--muted); font-size: .7rem; }
+.tcgdex-add { height: 34px; padding: 0 10px; font-size: .72rem; white-space: nowrap; }
+.tcgdex-add:disabled { opacity: .65; cursor: default; }
+.tcgdex-pagination { display: flex; justify-content: center; padding-top: 10px; }
+.tcgdex-more { font-size: .8rem; }
+
+.collection-tools {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin: 0 0 56px;
+    padding: 18px 20px;
+    border: 1px solid var(--line);
+    background: rgba(245, 242, 233, .78);
+    box-shadow: 4px 4px 0 rgba(37, 38, 31, .06);
+}
+
+.tool-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 12px;
+}
+
+.tool-field {
+    display: flex;
+    flex: 1 1 170px;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.tool-search { flex: 1 1 260px; }
+
+.tool-field > label,
+.tool-field > span,
+.form-field > label {
+    color: var(--muted);
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.tool-input {
+    width: 100%;
+    height: 42px;
+    padding: 0 12px;
+    border: 1px solid #b9b3a2;
+    border-radius: 4px;
+    background: var(--paper-light);
+    color: var(--ink);
+    font: inherit;
+    font-size: .9rem;
+}
+
+.tool-input:focus-visible {
+    border-color: var(--accent);
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+}
+
+.tool-btn {
+    height: 42px;
+    padding: 0 18px;
+    border: 1px solid var(--ink);
+    border-radius: 4px;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    font-size: .85rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.tool-btn:hover { background: rgba(255, 255, 255, .4); }
+
+.tool-btn-primary {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: #fff;
+    box-shadow: 3px 3px 0 rgba(37, 38, 31, .18);
+}
+
+.tool-btn-primary:hover { background: var(--accent); filter: brightness(1.1); }
+
+.tool-btn:focus-visible,
+.tool-link:focus-visible,
+.tool-segmented button:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.tool-segmented {
+    display: flex;
+    height: 42px;
+    overflow: hidden;
+    border: 1px solid #b9b3a2;
+    border-radius: 4px;
+    background: var(--paper-light);
+}
+
+.tool-segmented button {
+    flex: 1;
+    padding: 0 14px;
+    border: 0;
+    border-right: 1px solid #b9b3a2;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    font-size: .82rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.tool-segmented button:last-child { border-right: 0; }
+.tool-segmented button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+.tool-segmented button:focus-visible { outline-offset: -3px; }
+
+.tool-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    color: var(--muted);
+    font-size: .8rem;
+}
+
+.tool-result { margin: 0; }
+
+.tool-link {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--accent);
+    font: inherit;
+    font-weight: 700;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.tool-link[hidden] { display: none; }
+
+.storage-warning {
+    margin: 0;
+    padding: 10px 12px;
+    border: 1px solid var(--archive-gold);
+    background: #f3e6c4;
+    font-size: .82rem;
+    line-height: 1.4;
+}
+
+.storage-warning[hidden] { display: none; }
+
+/* ---------- Espaços da pasta ---------- */
+.slot-open {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: inherit;
+    background: transparent;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+.slot-open:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: -3px;
+    box-shadow: inset 0 0 0 6px var(--accent);
+}
+
+.card-slot-filled,
+.card-slot-missing { transition: transform .2s ease, box-shadow .2s ease; }
+
+.card-slot-filled:hover,
+.card-slot-missing:hover {
+    transform: translateY(-3px);
+    box-shadow: 4px 6px 0 rgba(23, 25, 28, .5);
+}
+
+.slot-text { position: relative; min-width: 0; }
+
+.slot-text h3,
+.slot-text p {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    overflow-wrap: anywhere;
+}
+
+.slot-text h3 { -webkit-line-clamp: 2; line-clamp: 2; }
+.slot-text p { -webkit-line-clamp: 1; line-clamp: 1; }
+
+.slot-art { overflow-wrap: anywhere; }
+
+.slot-img {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.slot-scrim {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: linear-gradient(to top, rgba(8, 10, 14, .88), transparent 60%);
+    pointer-events: none;
+}
+
+.slot-qty {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    margin-top: clamp(4px, 1.2vw, 8px);
+    padding: 2px;
+    border-radius: 999px;
+    background: rgba(12, 13, 15, .5);
+}
+
+.slot-qty button {
+    display: grid;
+    flex: 0 0 auto;
+    width: clamp(24px, 6vw, 28px);
+    height: clamp(24px, 6vw, 28px);
+    place-items: center;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--paper-light);
+    color: var(--ink);
+    font: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.slot-qty button:disabled { opacity: .4; cursor: not-allowed; }
+
+.slot-qty button:focus-visible {
+    outline: 2px solid var(--archive-gold);
+    outline-offset: 1px;
+}
+
+.qty-value {
+    color: #fff;
+    font-size: clamp(.7rem, 2.4vw, .9rem);
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+}
+
+.slot-tag {
+    position: absolute;
+    top: clamp(6px, 2vw, 16px);
+    left: clamp(6px, 2vw, 18px);
+    z-index: 1;
+    padding: clamp(1px, .5vw, 3px) clamp(3px, .8vw, 6px);
+    border: 1px dashed var(--archive-red);
+    background: var(--paper-light);
+    color: var(--archive-red);
+    font-size: clamp(.5rem, 1.6vw, .62rem);
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+}
+
+/* Carta cadastrada, mas ainda faltando (quantidade 0) */
+.card-slot-missing {
+    color: var(--muted);
+    border-style: dashed;
+    background: repeating-linear-gradient(0deg, transparent 0 31px, rgba(67, 91, 76, .07) 31px 32px), var(--paper-light);
+    box-shadow: none;
+}
+
+.card-slot-missing::after { border-color: rgba(67, 91, 76, .18); }
+.card-slot-missing .slot-art { color: var(--muted); }
+.card-slot-missing .slot-text h3 { color: var(--ink); }
+.card-slot-missing .slot-qty { background: rgba(67, 91, 76, .14); }
+.card-slot-missing .qty-value { color: var(--ink); }
+.card-slot-missing .slot-qty button { background: var(--archive-green); color: var(--paper-light); }
+.card-slot-missing .slot-number { background: rgba(67, 91, 76, .14); border-color: rgba(67, 91, 76, .3); color: var(--muted); }
+
+button.card-slot-empty {
+    width: 100%;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    transition: border-color .2s ease, transform .2s ease;
+}
+
+button.card-slot-empty:hover { border-color: var(--accent); transform: translateY(-3px); }
+button.card-slot-empty:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.binder-empty {
+    grid-column: 1 / -1;
+    margin: 0;
+    padding: 48px 16px;
+    border: 1px dashed var(--line);
+    background: rgba(245, 242, 233, .85);
+    color: var(--muted);
+    text-align: center;
+}
+
+/* ---------- Formulário ---------- */
+.card-form-dialog {
+    width: min(560px, calc(100vw - 32px));
+    max-height: calc(100vh - 32px);
+    max-height: calc(100dvh - 32px);
+    margin: auto;
+    padding: 0;
+    overflow: auto;
+    border: 1px solid var(--ink);
+    border-radius: 6px;
+    background: var(--paper-light);
+    color: var(--ink);
+    box-shadow: 8px 8px 0 rgba(37, 38, 31, .25);
+    font-family: 'DM Sans', sans-serif;
+}
+
+.card-form-dialog::backdrop { background: rgba(12, 13, 15, .6); }
+
+.card-form { padding: 24px; }
+
+.card-form h2 {
+    margin: 4px 0 18px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.5rem;
+    letter-spacing: -.04em;
+}
+
+.card-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.form-field.wide { grid-column: 1 / -1; }
+.form-field .req { color: var(--archive-red); }
+
+.form-hint {
+    margin: 0;
+    color: var(--muted);
+    font-size: .75rem;
+}
+
+.card-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+/* ---------- Ações na pré-visualização ---------- */
+.card-preview-qty {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 18px;
+}
+
+.card-preview-qty > span {
+    color: rgba(255, 249, 230, .6);
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.card-preview-stepper {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.card-preview-stepper button {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 1px solid var(--cp-accent);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--cp-accent);
+    font: inherit;
+    font-size: 1.3rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.card-preview-stepper output {
+    min-width: 2ch;
+    color: #fff9e6;
+    font-size: 1.3rem;
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    text-align: center;
+}
+
+.card-preview-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.card-preview-actions button {
+    flex: 1;
+    height: 42px;
+    padding: 0;
+    border: 1px solid rgba(255, 249, 230, .45);
+    border-radius: 4px;
+    background: transparent;
+    color: #fff9e6;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.card-preview-actions [data-act="delete"] { border-color: #e58a7f; color: #ffb4a9; }
+
+.card-preview-stepper button:disabled { opacity: .35; cursor: not-allowed; }
+
+.card-preview-stepper button:focus-visible,
+.card-preview-actions button:focus-visible {
+    outline: 3px solid var(--cp-accent);
+    outline-offset: 2px;
+}
+
+/* ---------- Telas pequenas ---------- */
+@media (max-width: 720px) {
+    .collection-summary { margin-bottom: 20px; }
+    .collection-tools { margin-bottom: 40px; padding: 16px; }
+    .tool-field { flex-basis: calc(50% - 6px); }
+    .tool-search,
+    .tool-field-wide { flex-basis: 100%; }
+    .tool-row > .tool-btn { flex: 1 1 100%; }
+}
+
+@media (max-width: 560px) {
+    .slot-art { display: none; }
+    .scryfall-popover { width: min(460px, calc(100vw - 48px)); padding: 10px; }
+    .scryfall-result { grid-template-columns: 42px minmax(0, 1fr); gap: 8px; }
+    .scryfall-result-art { width: 42px; height: 58px; }
+    .scryfall-add { grid-column: 2; justify-self: start; }
+    .card-form { padding: 20px; }
+    .card-form-grid { grid-template-columns: 1fr; }
+    .card-form-actions .tool-btn { flex: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .card-slot-filled,
+    .card-slot-missing,
+    button.card-slot-empty { transition: none; transform: none !important; }
+}
+
+.card-preview-info .eyebrow { color: var(--cp-accent); }
+
+/* Magic e Pokémon priorizam a arte das cartas, com metadados discretos. */
+:is(.magic-collection, .pokemon-collection) .slot-text,
+:is(.magic-collection, .pokemon-collection) .slot-art { display: none; }
+
+:is(.magic-collection, .pokemon-collection) .slot-number {
+    top: 8px;
+    right: 8px;
+    min-width: 20px;
+    padding: 2px 4px;
+    border: 0;
+    border-radius: 999px;
+    background: rgba(18, 18, 18, .42);
+    font-size: .56rem;
+    letter-spacing: .02em;
+    opacity: .68;
+}
+
+:is(.magic-collection, .pokemon-collection) .slot-qty {
+    position: absolute;
+    right: 9px;
+    bottom: 9px;
+    justify-content: center;
+    gap: 3px;
+    margin: 0;
+    padding: 3px 4px;
+    border: 1px solid rgba(255, 255, 255, .18);
+    background: rgba(12, 13, 15, .48);
+    opacity: .76;
+    transition: opacity .2s ease;
+}
+
+:is(.magic-collection, .pokemon-collection) .slot-qty button {
+    width: 24px;
+    height: 24px;
+    background: rgba(245, 242, 233, .84);
+    color: var(--ink);
+}
+
+:is(.magic-collection, .pokemon-collection) .qty-value {
+    min-width: 2ch;
+    color: #fff;
+    font-size: .72rem;
+    text-align: center;
+}
+
+:is(.magic-collection, .pokemon-collection) .card-slot:hover .slot-qty,
+:is(.magic-collection, .pokemon-collection) .card-slot:focus-within .slot-qty { opacity: 1; }
+
+:is(.magic-collection, .pokemon-collection) .card-slot-missing .slot-qty { background: rgba(67, 91, 76, .35); }
+:is(.magic-collection, .pokemon-collection) .card-slot-missing .slot-qty button { background: rgba(67, 91, 76, .88); color: var(--paper-light); }

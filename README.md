@@ -16,37 +16,46 @@ Colecionadores e jogadores da comunidade de Quixadá enfrentam dificuldades para
 
 ## Proposta
 
-O protótipo apresenta uma tela inicial responsiva para selecionar o universo de cartas e estabelece a identidade visual da aplicação. A evolução planejada inclui:
+O Colecionaê apresenta uma tela inicial responsiva para selecionar o universo de cartas e uma pasta digital funcional para cada jogo. A evolução planejada inclui:
 
-- visualização das cartas em uma grade inspirada em uma pasta física;
-- controle da quantidade de cartas;
-- filtros por coleção e cartas faltantes;
-- links para referências de mercado.
+- links para referências de mercado;
+- sincronização/backup dos dados (exportar e importar);
+- banco de dados e integração com APIs de cartas.
 
-## Estado atual
+## Estado atual (MVP funcional)
 
-Esta versão é um protótipo visual em HTML e CSS, com:
+O catálogo já é utilizável: os dados ficam salvos no navegador (`localStorage`) e sobrevivem a recarregar a página.
 
-- página inicial responsiva;
-- páginas estáticas de coleção para Pokémon TCG, Magic: The Gathering e Yu-Gi-Oh!;
-- cards para Pokémon TCG, Magic: The Gathering e Yu-Gi-Oh!, com imagens e texturas próprias de cada jogo;
-- resumo visual de progresso e espaços da pasta em cada coleção;
-- identidade visual baseada em `DM Sans` e `Space Grotesk`;
-- navegação entre a página inicial e as coleções.
+- **Cadastro e edição de cartas:** nome, coleção, número, raridade, condição, quantidade, link de imagem (opcional) e campos próprios de cada jogo (ex.: ATK/DEF no Yu-Gi-Oh!).
+- **Exclusão** com confirmação.
+- **Quantidade:** botões − e + direto em cada carta (e também na pré-visualização). Quantidade 0 marca a carta como **faltante**.
+- **Busca** pelo nome da carta (ignora maiúsculas e acentos).
+- **Filtros** por coleção, raridade e situação (Todas / Tenho / Faltantes), combináveis com a busca.
+- **Resumo da pasta** (espaços, cartas encontradas e progresso) atualizado automaticamente. A pasta cresce de 9 em 9 espaços.
+- Cada jogo tem sua própria pasta; na primeira visita ela começa vazia, com espaços clicáveis para adicionar cartas.
+- Acessibilidade: navegação por teclado, foco gerenciado, formulário com validação nativa e anúncios para leitores de tela.
 
-As informações das pastas ainda são demonstrativas. Funcionalidades com JavaScript, banco de dados, APIs e persistência de dados serão implementadas em etapas posteriores.
+Na página de Magic, a busca no catálogo público do [Scryfall](https://api.scryfall.com) permite pesquisar cartas e impressões em português e inglês, consultar seus dados e imagens e adicioná-las à pasta. Na página Pokémon, a [API REST da TCGdex](https://tcgdex.dev/rest) permite pesquisar o catálogo em português, preencher os dados da carta e adicioná-la à pasta. As cartas importadas continuam salvas apenas no navegador; a integração não envia nem sincroniza sua coleção com esses serviços.
 
-## Tecnologias
+### Como os dados são salvos
 
-- HTML5
-- CSS3
-- Google Fonts
-- Imagens locais para logos e fundos dos cards
-- Git e GitHub
+Uma chave por jogo: `colecionae:v1:pokemon`, `colecionae:v1:magic` e `colecionae:v1:yugioh`, cada uma com uma lista JSON de cartas:
+
+```json
+{ "id": "…", "nome": "Pikachu", "colecao": "Base Set", "numero": "025",
+  "raridade": "Comum", "condicao": "Near Mint", "qtd": 2, "imagem": "",
+  "extras": { "tipo": "Elétrico", "estagio": "Básico" } }
+```
+
+Os dados ficam só neste navegador/aparelho. Se o navegador bloquear o armazenamento, a página mostra um aviso e as alterações valem apenas até fechá-la.
 
 ## Como executar
 
 Abra o arquivo `index.html` no navegador ou use o Live Server do VS Code. Não há dependências para instalar.
+
+## Validação de dados (banco de dados futuro)
+
+A página `pages/conta.html` oferece um formulário simples com nome e e-mail. No momento, ele valida os campos apenas no navegador e não realiza autenticação, não envia nem salva os dados. A integração com o banco de dados será implementada futuramente; quando existir, a validação deverá ser repetida no backend. As coleções continuam salvas no `localStorage` compartilhado por navegador.
 
 ## Estrutura
 
@@ -54,11 +63,23 @@ Abra o arquivo `index.html` no navegador ou use o Live Server do VS Code. Não h
 ProjetoWEB_Colecionae/
 ├── index.html
 ├── pages/
+│   ├── conta.html
 │   ├── pokemon.html
 │   ├── magic.html
 │   └── yugioh.html
+├── js/
+│   ├── auth.js             (validação local do formulário de dados)
+│   ├── storage.js          (dados e localStorage)
+│   ├── collection.js       (cadastro, edição, exclusão, quantidade, busca e filtros)
+│   ├── card-preview.js     (pré-visualização da carta)
+│   └── home.js             (total de cartas na página inicial)
 ├── css/
-│   └── styles.css
+│   ├── auth.css
+│   ├── base.css
+│   ├── home.css
+│   ├── collection.css
+│   ├── collection-tools.css
+│   └── card-preview.css
 ├── README.md
 └── assets/
 	├── logos/

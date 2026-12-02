@@ -4,18 +4,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pokémon TCG | Colecionaê</title>
-    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/collection.css">
+    <link rel="stylesheet" href="../css/card-preview.css">
+    <link rel="stylesheet" href="../css/collection-tools.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 </head>
-<body class="collection-page pokemon-collection">
+<body class="collection-page pokemon-collection" data-game="pokemon">
     <header class="header">
         <div class="container">
             <a class="logo" href="../index.html"><span class="logo-mark">C</span> Colecionaê</a>
             <nav class="nav" aria-label="Navegação principal">
                 <a class="nav-link active" href="pokemon.html">Pokémon TCG</a>
                 <a class="nav-link" href="../index.html#colecoes">Coleções</a>
+                <a class="nav-link" href="conta.html">Entrar</a>
             </nav>
         </div>
     </header>
@@ -33,19 +37,12 @@
         </section>
 
         <section class="collection-summary" aria-label="Resumo da coleção">
-            <div>
-                <span>Cartas cadastradas</span>
-                <strong>24</strong>
-            </div>
-            <div>
-                <span>Cartas encontradas</span>
-                <strong>18</strong>
-            </div>
-            <div>
-                <span>Progresso</span>
-                <strong>75%</strong>
-            </div>
+            <div><span>Espaços da pasta</span><strong>09</strong></div>
+            <div><span>Cartas encontradas</span><strong>03</strong></div>
+            <div><span>Progresso</span><strong>33%</strong></div>
         </section>
+
+        <section class="collection-tools" id="collection-tools" aria-label="Busca e filtros"></section>
 
         <section class="binder-section" aria-labelledby="binder-title">
             <div class="section-heading">
@@ -56,61 +53,10 @@
                 <span class="collection-count">09 espaços</span>
             </div>
 
-            <div class="binder-grid">
-                <article class="card-slot card-slot-filled">
-                    <span class="slot-number">01</span>
-                    <div class="slot-art">Pikachu</div>
-                    <div>
-                        <h3>Pikachu</h3>
-                        <p>Base Set · Nº 025</p>
-                    </div>
-                </article>
-                <article class="card-slot card-slot-filled">
-                    <span class="slot-number">02</span>
-                    <div class="slot-art">Bulbasaur</div>
-                    <div>
-                        <h3>Bulbasaur</h3>
-                        <p>Base Set · Nº 001</p>
-                    </div>
-                </article>
-                <article class="card-slot card-slot-filled">
-                    <span class="slot-number">03</span>
-                    <div class="slot-art">Charizard</div>
-                    <div>
-                        <h3>Charizard</h3>
-                        <p>Base Set · Nº 006</p>
-                    </div>
-                </article>
-                <article class="card-slot card-slot-empty">
-                    <span class="slot-number">04</span>
-                    <strong>Espaço disponível</strong>
-                    <p>Esta carta ainda falta na coleção.</p>
-                </article>
-                <article class="card-slot card-slot-empty">
-                    <span class="slot-number">05</span>
-                    <strong>Espaço disponível</strong>
-                    <p>Esta carta ainda falta na coleção.</p>
-                </article>
-                <article class="card-slot card-slot-empty">
-                    <span class="slot-number">06</span>
-                    <strong>Espaço disponível</strong>
-                    <p>Esta carta ainda falta na coleção.</p>
-                </article>
-                <article class="card-slot card-slot-empty">
-                    <span class="slot-number">07</span>
-                    <strong>Espaço disponível</strong>
-                    <p>Esta carta ainda falta na coleção.</p>
-                </article>
-                <article class="card-slot card-slot-empty">
-                    <span class="slot-number">08</span>
-                    <strong>Espaço disponível</strong>
-                    <p>Esta carta ainda falta na coleção.</p>
-                </article>
-                <article class="card-slot card-slot-empty">
-                    <span class="slot-number">09</span>
-                    <strong>Espaço disponível</strong>
-                    <p>Esta carta ainda falta na coleção.</p>
-                </article>
+            <div class="binder-frame">
+                <div class="binder-grid" id="binder-grid">
+                    <noscript><p class="binder-empty">Ative o JavaScript para ver e editar suas cartas.</p></noscript>
+                </div>
             </div>
         </section>
     </main>
@@ -121,5 +67,9 @@
             <p>Protótipo acadêmico · UFC Quixadá</p>
         </div>
     </footer>
+    <script src="../js/storage.js"></script>
+    <script src="../js/card-preview.js"></script>
+    <script src="../js/collection.js"></script>
+    <script src="../js/pokemon-tcgdex.js"></script>
 </body>
 </html>
