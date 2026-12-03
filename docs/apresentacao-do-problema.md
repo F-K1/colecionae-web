@@ -5,10 +5,12 @@ Colecionadores e jogadores de card games de Quixadá enfrentam dificuldade
 para controlar suas cartas usando cadernos, planilhas ou apps pouco práticos.
 Relataram: dificuldade de lembrar a quantidade exata de cartas, burocracia
 para atualizar inventários e preços espalhados em várias plataformas
-(LigaMagic, LigaPokémon, LigaYuGiOh, MypCards).
+(LigaMagic, LigaPokémon, MypCards).
+
+> Yu-Gi-Oh! não integra mais o projeto porque foi identificado que a frequência de coleções desse jogo entre os participantes da pesquisa é baixa.
 
 ## Público beneficiado
-Colecionadores e jogadores de Pokémon TCG, Magic: The Gathering e Yu-Gi-Oh!
+Colecionadores e jogadores de Pokémon TCG e Magic: The Gathering
 da comunidade de Quixadá.
 
 ## Objetivos

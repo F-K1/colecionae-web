@@ -135,7 +135,6 @@
 
 .pokemon-collection .card-slot-filled:not(.card-slot-has-img) { background: #e8eff7; }
 .magic-collection .card-slot-filled:not(.card-slot-has-img) { background: #f0e9e3; }
-.yugioh-collection .card-slot-filled:not(.card-slot-has-img) { background: #eee8ef; }
 
 .card-slot-empty {
     color: var(--muted);
@@ -195,15 +194,6 @@
     border-color: var(--magic-gold);
     background: rgba(245, 241, 231, .92);
 }
-
-.yugioh-collection .collection-hero-logo {
-    border-color: var(--yugioh-gold);
-    background: rgba(255, 255, 255, .9);
-}
-
-.magic-collection .slot-art { color: var(--magic-red); }
-
-.yugioh-collection .slot-art { color: var(--yugioh-wine); }
 
 .binder-pagination {
     display: grid;

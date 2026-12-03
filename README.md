@@ -1,6 +1,6 @@
 # Colecionaê
 
-O Colecionaê é um protótipo de pasta digital para organizar coleções de cartas de Pokémon TCG, Magic: The Gathering e Yu-Gi-Oh!.
+O Colecionaê é um protótipo de pasta digital para organizar coleções de cartas de Pokémon TCG e Magic: The Gathering.
 
 O projeto é desenvolvido para a disciplina de **Desenvolvimento de Software para Web (2026.2)** da **Universidade Federal do Ceará (UFC) - Campus Quixadá**.
 
@@ -11,7 +11,7 @@ Colecionadores e jogadores da comunidade de Quixadá enfrentam dificuldades para
 ## Interação Realizada e Escuta Comunitária
 
 * **Público Beneficiado:** Colecionadores e jogadores de Card Games da comunidade de Quixadá.
-* **Necessidades Relatadas:** Durante a conversa com os colecionadores, identificamos dores como a dificuldade de lembrar a quantidade exata de cartas, a burocracia excessiva para atualizar inventários em aplicativos tradicionais e a fragmentação na busca por preços em plataformas separadas (*LigaMagic*, *LigaPokémon*, *LigaYuGiOh* e *MypCards*).
+* **Necessidades Relatadas:** Durante a conversa com os colecionadores, identificamos dores como a dificuldade de lembrar a quantidade exata de cartas, a burocracia excessiva para atualizar inventários em aplicativos tradicionais e a fragmentação na busca por preços em plataformas separadas (*LigaMagic*, *LigaPokémon* e *MypCards*).
 * **Retorno sobre a Proposta:** A ideia de uma interface em formato de "pasta de cartas" acessível diretamente pelo celular (inspirada em métodos visuais de organização) foi muito bem recebida e validada pelo grupo.
 
 ## Proposta
@@ -26,7 +26,7 @@ O Colecionaê apresenta uma tela inicial responsiva para selecionar o universo d
 
 O catálogo já é utilizável: os dados ficam salvos no navegador (`localStorage`) e sobrevivem a recarregar a página.
 
-- **Cadastro e edição de cartas:** nome, coleção, número, raridade, condição, quantidade, link de imagem (opcional) e campos próprios de cada jogo (ex.: ATK/DEF no Yu-Gi-Oh!).
+- **Cadastro e edição de cartas:** nome, coleção, número, raridade, condição, quantidade, link de imagem (opcional) e campos próprios de cada jogo.
 - **Exclusão** com confirmação.
 - **Quantidade:** botões − e + direto em cada carta (e também na pré-visualização). Quantidade 0 marca a carta como **faltante**.
 - **Busca** pelo nome da carta (ignora maiúsculas e acentos).
@@ -39,7 +39,7 @@ Na página de Magic, a busca no catálogo público do [Scryfall](https://api.scr
 
 ### Como os dados são salvos
 
-Uma chave por jogo: `colecionae:v1:pokemon`, `colecionae:v1:magic` e `colecionae:v1:yugioh`, cada uma com uma lista JSON de cartas:
+Uma chave por jogo: `colecionae:v1:pokemon` e `colecionae:v1:magic`, cada uma com uma lista JSON de cartas:
 
 ```json
 { "id": "…", "nome": "Pikachu", "colecao": "Base Set", "numero": "025",
@@ -72,8 +72,7 @@ colecionae-web/
 ├── pages/
 │   ├── conta.html
 │   ├── pokemon.html
-│   ├── magic.html
-│   └── yugioh.html
+│   └── magic.html
 ├── js/
 │   ├── auth.js                 (validação local do formulário de dados)
 │   ├── storage.js              (dados e localStorage)
@@ -92,12 +91,10 @@ colecionae-web/
 └── assets/
     ├── logos/
     │   ├── Pokémon_Trading_Card_Game_logo.svg.webp
-    │   ├── mtg.jpeg
-    │   └── ygo.png
+    │   └── mtg.jpeg
     └── backgrounds/
         ├── pkmn.png
-        ├── Magic_card_back.webp
-        └── ygo.jpg
+        └── Magic_card_back.webp
 ```
 
 ## Integrantes da equipe
@@ -106,3 +103,5 @@ colecionae-web/
 
 - Felipe Kauan Dos Santos Silva - 510175 - Engenharia da Computação
 - Kauan Nepomuceno Fontenele - 552754 - Sistemas de Informação
+
+> **Nota:** O projeto passou a contemplar apenas Pokémon TCG e Magic: The Gathering. Yu-Gi-Oh! foi retirado devido à baixa frequência de coleções desse jogo identificada entre os participantes da pesquisa.

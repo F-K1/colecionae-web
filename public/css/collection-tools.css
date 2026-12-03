@@ -2,7 +2,6 @@
 .collection-page { --accent: var(--archive-green); }
 .pokemon-collection { --accent: var(--pokemon-blue); }
 .magic-collection { --accent: var(--magic-red); }
-.yugioh-collection { --accent: var(--yugioh-wine); }
 
 .sr-only {
     position: absolute;

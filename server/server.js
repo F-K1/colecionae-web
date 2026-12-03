@@ -35,7 +35,7 @@ app.use(express.json({ limit: '2mb' }));
 app.use(cookieParser());
 app.use(express.static(path.resolve(__dirname, '../public')));
 
-const games = new Set(['pokemon', 'magic', 'yugioh']);
+const games = new Set(['pokemon', 'magic']);
 
 async function currentUser(req) {
   const token = req.cookies.colecionae_session;

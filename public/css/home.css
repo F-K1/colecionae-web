@@ -260,10 +260,6 @@
     background-color: #19171c;
 }
 
-.game-card.yugioh {
-    background-color: #681a39;
-}
-
 .game-card.pokemon::before {
     background-image: url('../assets/backgrounds/pkmn.png');
 }
@@ -284,16 +280,6 @@
     mix-blend-mode: multiply;
 }
 
-.game-card.yugioh::before {
-    background-image: url('../assets/backgrounds/ygo.jpg');
-}
-
-.game-card.yugioh::after {
-    background: var(--yugioh-blue);
-    opacity: .14;
-    mix-blend-mode: multiply;
-}
-
 .game-card .pokemon-logo {
     width: min(100%, 170px);
     height: 96px;
@@ -310,21 +296,10 @@
     border-color: var(--magic-gold);
 }
 
-.game-card .yugioh-logo {
-    width: 190px;
-    height: 72px;
-    background: rgba(255, 255, 255, .9);
-    border-color: var(--yugioh-gold);
-}
-
 .game-card.magic h3,
 .game-card.magic .card-index,
 .game-card.magic p,
-.game-card.magic .btn,
-.game-card.yugioh h3,
-.game-card.yugioh .card-index,
-.game-card.yugioh p,
-.game-card.yugioh .btn {
+.game-card.magic .btn {
     color: #fff9e6;
 }
 

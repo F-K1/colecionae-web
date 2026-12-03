@@ -38,12 +38,7 @@
     --cp-shade: rgba(25, 23, 28, .94);
 }
 
-.card-preview.yugioh {
-    --cp-accent: var(--yugioh-gold);
-    --cp-art: url('../assets/backgrounds/ygo.jpg');
-    --cp-tint: rgba(109, 24, 54, .2);
-    --cp-shade: rgba(42, 8, 24, .94);
-}
+.card-preview.is-open { --cp-accent: var(--magic-gold); }
 
 .card-preview.is-open {
     opacity: 1;

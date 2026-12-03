@@ -24,11 +24,6 @@
             { nome: 'Black Lotus', colecao: 'Alpha', numero: '', raridade: 'Rara' },
             { nome: 'Forest', colecao: 'Terreno básico', numero: '', raridade: 'Terreno básico' },
             { nome: 'Lightning Bolt', colecao: 'Alpha', numero: '', raridade: 'Comum' }
-        ],
-        yugioh: [
-            { nome: 'Dark Magician', colecao: 'Yu-Gi-Oh!', numero: '', raridade: 'Ultra Rara' },
-            { nome: 'Blue-Eyes White Dragon', colecao: 'Yu-Gi-Oh!', numero: '', raridade: 'Ultra Rara' },
-            { nome: 'Mirror Force', colecao: 'Yu-Gi-Oh!', numero: '', raridade: 'Super Rara' }
         ]
     };
 
@@ -49,16 +44,6 @@
                 { key: 'tipo', label: 'Tipo', placeholder: 'Ex.: Instantânea' },
                 { key: 'cor', label: 'Cor', placeholder: 'Ex.: Vermelho' },
                 { key: 'custo', label: 'Custo', placeholder: 'Ex.: 1R' }
-            ]
-        },
-        yugioh: {
-            nome: 'Yu-Gi-Oh!',
-            raridades: ['Comum', 'Rara', 'Super Rara', 'Ultra Rara', 'Secreta Rara'],
-            campos: [
-                { key: 'tipo', label: 'Tipo', placeholder: 'Ex.: Monstro normal · Mago' },
-                { key: 'atributo', label: 'Atributo', placeholder: 'Ex.: TREVAS' },
-                { key: 'nivel', label: 'Nível', placeholder: 'Ex.: 7' },
-                { key: 'atkdef', label: 'ATK / DEF', placeholder: 'Ex.: 2500 / 2100' }
             ]
         }
     };
