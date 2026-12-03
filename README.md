@@ -120,3 +120,16 @@ ProjetoWEB_Colecionae/
 
 - Felipe Kauan
 - Kauan Nepomuceno
+
+## Publicação no Render e GitHub Pages
+
+Use o Render para publicar o backend Express:
+
+- **Build Command:** `npm install`
+- **Start Command:** `npm start`
+- **Variáveis:** `DATABASE_URL=<URL do Neon>` e `NODE_ENV=production`
+- Opcional: `FRONTEND_URLS=https://f-k1.github.io`
+
+A URL padrão da API no frontend é `https://colecionae-web.onrender.com`. Para usar outro backend, defina `window.COLECIONAE_API_URL` antes de carregar `js/api.js`, ou altere `public/js/api.js`.
+
+Ao executar localmente, o frontend continua chamando o backend do próprio domínio em `localhost:3000`. No GitHub Pages, as chamadas são enviadas ao Render e os cookies usam `SameSite=None; Secure` em produção.

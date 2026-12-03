@@ -51,10 +51,10 @@
         if (mode === 'signup') body.name = form.elements.name.value;
 
         try {
-            var response = await fetch(mode === 'signup' ? '/api/auth/signup' : '/api/auth/login', {
+            var response = await fetch(ColecionaeApi.url(mode === 'signup' ? '/api/auth/signup' : '/api/auth/login'), {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                credentials: 'same-origin',
+                credentials: ColecionaeApi.credentials,
                 body: JSON.stringify(body)
             });
             var data = await response.json();

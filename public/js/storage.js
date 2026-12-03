@@ -225,7 +225,7 @@
     }
 
     function loadFromDatabase(game, callback) {
-        fetch('/api/collections/' + encodeURIComponent(game), { credentials: 'same-origin' })
+        fetch(ColecionaeApi.url('/api/collections/' + encodeURIComponent(game)), { credentials: ColecionaeApi.credentials })
             .then(function (response) {
                 if (!response.ok) return null;
                 return response.json();
@@ -237,9 +237,9 @@
     }
 
     function saveToDatabase(game, pages, cards) {
-        return fetch('/api/collections/' + encodeURIComponent(game), {
+        return fetch(ColecionaeApi.url('/api/collections/' + encodeURIComponent(game)), {
             method: 'PUT',
-            credentials: 'same-origin',
+            credentials: ColecionaeApi.credentials,
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ pages: pages, cards: cards })
         }).then(function (response) {

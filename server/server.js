@@ -13,6 +13,24 @@ const pool = new Pool({
   ssl: process.env.DATABASE_URL ? { rejectUnauthorized: false } : false
 });
 
+const allowedOrigins = (process.env.FRONTEND_URLS || 'https://f-k1.github.io')
+  .split(',')
+  .map((origin) => origin.trim())
+  .filter(Boolean);
+
+app.use((req, res, next) => {
+  const origin = req.headers.origin;
+  if (origin && (allowedOrigins.includes(origin) || process.env.NODE_ENV !== 'production')) {
+    res.header('Access-Control-Allow-Origin', origin);
+    res.header('Vary', 'Origin');
+    res.header('Access-Control-Allow-Credentials', 'true');
+    res.header('Access-Control-Allow-Headers', 'Content-Type');
+    res.header('Access-Control-Allow-Methods', 'GET,POST,PUT,DELETE,OPTIONS');
+  }
+  if (req.method === 'OPTIONS') return res.sendStatus(204);
+  next();
+});
+
 app.use(express.json({ limit: '2mb' }));
 app.use(cookieParser());
 app.use(express.static(path.resolve(__dirname, '../public')));
@@ -58,7 +76,9 @@ app.post('/api/auth/signup', async (req, res) => {
     const user = created.rows[0];
     const token = crypto.randomBytes(32).toString('hex');
     await pool.query('INSERT INTO sessions (token, user_id) VALUES ($1, $2)', [token, user.id]);
-    res.cookie('colecionae_session', token, { httpOnly: true, sameSite: 'lax', maxAge: 7 * 24 * 60 * 60 * 1000 });
+    const secure = process.env.NODE_ENV === 'production';
+    const cookieOptions = { httpOnly: true, sameSite: secure ? 'none' : 'lax', secure, maxAge: 7 * 24 * 60 * 60 * 1000 };
+    res.cookie('colecionae_session', token, cookieOptions);
     res.status(201).json({ user });
   } catch (error) {
     if (error.code === '23505') return res.status(409).json({ error: 'Este e-mail já está cadastrado.' });
@@ -78,7 +98,9 @@ app.post('/api/auth/login', async (req, res) => {
     }
     const token = crypto.randomBytes(32).toString('hex');
     await pool.query('INSERT INTO sessions (token, user_id) VALUES ($1, $2)', [token, user.id]);
-    res.cookie('colecionae_session', token, { httpOnly: true, sameSite: 'lax', maxAge: 7 * 24 * 60 * 60 * 1000 });
+    const secure = process.env.NODE_ENV === 'production';
+    const cookieOptions = { httpOnly: true, sameSite: secure ? 'none' : 'lax', secure, maxAge: 7 * 24 * 60 * 60 * 1000 };
+    res.cookie('colecionae_session', token, cookieOptions);
     res.json({ user: { id: user.id, name: user.name, email: user.email } });
   } catch (error) {
     console.error(error);
@@ -88,7 +110,8 @@ app.post('/api/auth/login', async (req, res) => {
 
 app.post('/api/auth/logout', requireUser, async (req, res) => {
   await pool.query('DELETE FROM sessions WHERE token = $1', [req.cookies.colecionae_session]);
-  res.clearCookie('colecionae_session');
+  const secure = process.env.NODE_ENV === 'production';
+  res.clearCookie('colecionae_session', { httpOnly: true, sameSite: secure ? 'none' : 'lax', secure });
   res.json({ ok: true });
 });
 
