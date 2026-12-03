@@ -16,18 +16,15 @@ Colecionadores e jogadores da comunidade de Quixadá enfrentam dificuldades para
 
 ## Proposta
 
-O Colecionaê apresenta uma tela inicial responsiva para selecionar o universo de cartas e uma pasta digital funcional para cada jogo. O projeto também conta com cadastro e autenticação de usuários e persistência das coleções no Neon PostgreSQL.
-
-Evoluções futuras incluem:
+O Colecionaê apresenta uma tela inicial responsiva para selecionar o universo de cartas e uma pasta digital funcional para cada jogo. A evolução planejada inclui:
 
 - links para referências de mercado;
-- sincronização/backup adicional das coleções;
-- recuperação de senha e verificação de e-mail;
-- integração ampliada com APIs públicas de cartas.
+- sincronização/backup dos dados (exportar e importar);
+- banco de dados e integração com APIs de cartas.
 
-## Estado atual
+## Estado atual (MVP funcional)
 
-O projeto está funcional com uma API Express e persistência no Neon PostgreSQL. Os usuários podem criar contas, entrar na aplicação e sincronizar suas coleções entre sessões e dispositivos. O `localStorage` continua disponível como fallback local.
+O catálogo já é utilizável: os dados ficam salvos no navegador (`localStorage`) e sobrevivem a recarregar a página.
 
 - **Cadastro e edição de cartas:** nome, coleção, número, raridade, condição, quantidade, link de imagem (opcional) e campos próprios de cada jogo (ex.: ATK/DEF no Yu-Gi-Oh!).
 - **Exclusão** com confirmação.
@@ -38,98 +35,74 @@ O projeto está funcional com uma API Express e persistência no Neon PostgreSQL
 - Cada jogo tem sua própria pasta; na primeira visita ela começa vazia, com espaços clicáveis para adicionar cartas.
 - Acessibilidade: navegação por teclado, foco gerenciado, formulário com validação nativa e anúncios para leitores de tela.
 
-Na página de Magic, a busca no catálogo público do [Scryfall](https://api.scryfall.com) permite pesquisar cartas e impressões em português e inglês, consultar seus dados e imagens e adicioná-las à pasta. Na página Pokémon, a [API REST da TCGdex](https://tcgdex.dev/rest) permite pesquisar o catálogo em português, preencher os dados da carta e adicioná-la à pasta. Essas APIs fornecem apenas os dados da carta; a coleção do usuário é persistida pelo backend do Colecionaê.
+Na página de Magic, a busca no catálogo público do [Scryfall](https://api.scryfall.com) permite pesquisar cartas e impressões em português e inglês, consultar seus dados e imagens e adicioná-las à pasta. Na página Pokémon, a [API REST da TCGdex](https://tcgdex.dev/rest) permite pesquisar o catálogo em português, preencher os dados da carta e adicioná-la à pasta. As cartas importadas continuam salvas apenas no navegador; a integração não envia nem sincroniza sua coleção com esses serviços.
 
 ### Como os dados são salvos
 
-As informações são organizadas no Neon PostgreSQL nas tabelas `users`, `sessions`, `collections`, `pages` e `cards`. Cada coleção pertence a um usuário e identifica o jogo: `pokemon`, `magic` ou `yugioh`. Os campos específicos de cada carta são armazenados em JSONB.
+Uma chave por jogo: `colecionae:v1:pokemon`, `colecionae:v1:magic` e `colecionae:v1:yugioh`, cada uma com uma lista JSON de cartas:
 
-O navegador também utiliza chaves `colecionae:v1:pokemon`, `colecionae:v1:magic` e `colecionae:v1:yugioh` para manter um fallback local. Ao entrar em uma conta, a pasta é carregada pela API e as alterações são sincronizadas com o banco.
+```json
+{ "id": "…", "nome": "Pikachu", "colecao": "Base Set", "numero": "025",
+  "raridade": "Comum", "condicao": "Near Mint", "qtd": 2, "imagem": "",
+  "extras": { "tipo": "Elétrico", "estagio": "Básico" } }
+```
 
-Senhas não são armazenadas em texto puro: o backend usa bcrypt para gerar os hashes, e a autenticação utiliza sessões HTTP-only com expiração.
+Os dados ficam só neste navegador/aparelho. Se o navegador bloquear o armazenamento, a página mostra um aviso e as alterações valem apenas até fechá-la.
 
 ## Como executar
 
-Instale as dependências e inicie o servidor Express:
+Abra o arquivo `index.html` no navegador ou use o Live Server do VS Code. Não há dependências para instalar.
 
-```bash
-npm install
-npm start
-```
+## Validação de dados (banco de dados futuro)
 
-Acesse `http://localhost:3000`. A aplicação será servida pela pasta `public/` e usará o Neon PostgreSQL configurado em `.env.local`.
-
-Para aplicar o schema manualmente:
-
-```bash
-npm run db:migrate
-```
-
-## Persistência
-
-Contas, sessões e coleções são armazenadas no Neon PostgreSQL. O `localStorage` permanece como fallback local, mas os dados autenticados são enviados à API para sincronização entre dispositivos.
-
-## API principal
-
-| Método | Rota | Finalidade |
-| --- | --- | --- |
-| `POST` | `/api/auth/signup` | Criar conta |
-| `POST` | `/api/auth/login` | Entrar na conta |
-| `POST` | `/api/auth/logout` | Encerrar sessão |
-| `GET` | `/api/auth/me` | Consultar usuário autenticado |
-| `GET` | `/api/collections/:game` | Carregar uma coleção |
-| `PUT` | `/api/collections/:game` | Sincronizar páginas e cartas |
-
-Todas as rotas de coleção exigem autenticação por sessão. Os dados devem ser enviados pelo frontend como JSON; o backend valida os limites e repete a validação necessária no servidor.
-
-## Segurança
-
-- Senhas armazenadas somente como hashes bcrypt.
-- Sessões enviadas em cookies HTTP-only.
-- Conexão PostgreSQL protegida por SSL.
-- Chave `.env.local` excluída do Git e utilizada apenas pelo servidor.
-- O frontend não recebe a URL nem a senha do banco.
+A página `pages/conta.html` oferece um formulário simples com nome e e-mail. No momento, ele valida os campos apenas no navegador e não realiza autenticação, não envia nem salva os dados. A integração com o banco de dados será implementada futuramente; quando existir, a validação deverá ser repetida no backend. As coleções continuam salvas no `localStorage` compartilhado por navegador.
 
 ## Estrutura
 
 ```text
-ProjetoWEB_Colecionae/
-├── public/
-│   ├── index.html
-│   ├── assets/
-│   │   ├── logos/
-│   │   └── backgrounds/
-│   ├── css/
-│   ├── js/
-│   └── pages/
-│       ├── conta.html
-│       ├── pokemon.html
-│       ├── magic.html
-│       └── yugioh.html
-├── server/
-│   ├── server.js
-│   └── migrations/
-│       └── 001_initial.sql
-├── neon.ts
-├── package.json
-├── .env.local
-└── README.md
+colecionae-web/
+├── .github/
+│   └── workflows/
+│       └── pages.yml           (publicação automática no GitHub Pages)
+├── .gitignore
+├── index.html
+├── README.md
+├── docs/
+│   └── apresentacao-do-problema.md
+├── pages/
+│   ├── conta.html
+│   ├── pokemon.html
+│   ├── magic.html
+│   └── yugioh.html
+├── js/
+│   ├── auth.js                 (validação local do formulário de dados)
+│   ├── storage.js              (dados e localStorage)
+│   ├── collection.js           (cadastro, edição, exclusão, quantidade, busca e filtros)
+│   ├── card-preview.js         (pré-visualização da carta)
+│   ├── home.js                 (total de cartas na página inicial)
+│   ├── magic-scryfall.js       (busca de cartas Magic na API do Scryfall)
+│   └── pokemon-tcgdex.js       (busca de cartas Pokémon na API da TCGdex)
+├── css/
+│   ├── auth.css
+│   ├── base.css
+│   ├── home.css
+│   ├── collection.css
+│   ├── collection-tools.css
+│   └── card-preview.css
+└── assets/
+    ├── logos/
+    │   ├── Pokémon_Trading_Card_Game_logo.svg.webp
+    │   ├── mtg.jpeg
+    │   └── ygo.png
+    └── backgrounds/
+        ├── pkmn.png
+        ├── Magic_card_back.webp
+        └── ygo.jpg
 ```
 
 ## Integrantes da equipe
 
-- Felipe Kauan
-- Kauan Nepomuceno
+| Nome completo | Matrícula | Curso |
 
-## Publicação no Render e GitHub Pages
-
-Use o Render para publicar o backend Express:
-
-- **Build Command:** `npm install`
-- **Start Command:** `npm start`
-- **Variáveis:** `DATABASE_URL=<URL do Neon>` e `NODE_ENV=production`
-- Opcional: `FRONTEND_URLS=https://f-k1.github.io`
-
-A URL padrão da API no frontend é `https://colecionae-web.onrender.com`. Para usar outro backend, defina `window.COLECIONAE_API_URL` antes de carregar `js/api.js`, ou altere `public/js/api.js`.
-
-Ao executar localmente, o frontend continua chamando o backend do próprio domínio em `localhost:3000`. No GitHub Pages, as chamadas são enviadas ao Render e os cookies usam `SameSite=None; Secure` em produção.
+- Felipe Kauan Dos Santos Silva - 510175 - Engenharia da Computação
+- Kauan Nepomuceno Fontenele - 552754 - Sistemas de Informação
